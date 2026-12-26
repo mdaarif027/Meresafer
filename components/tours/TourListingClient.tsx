@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal, RotateCcw } from "lucide-react";
 import type { Tour, TripCategory } from "@/data/tours";
 import { TourCard } from "@/components/tours/TourCard";
+import { normalizeSearchText, scoreTourMatch, tokenizeQuery } from "@/lib/search";
 
 interface TourListingClientProps {
   initialTours: Tour[];
@@ -52,13 +53,26 @@ export function TourListingClient({
   const [sortBy, setSortBy] = useState<"popular" | "price-asc" | "price-desc" | "duration">("popular");
   const [visibleCount, setVisibleCount] = useState(12);
 
+  useEffect(() => {
+    setSearch(initialSearch);
+  }, [initialSearch]);
+
+  useEffect(() => {
+    setCategory(defaultCategory);
+  }, [defaultCategory]);
+
+  useEffect(() => {
+    setDestination(initialDestination);
+  }, [initialDestination]);
+
   const destinationOptions = useMemo(() => {
     const names = Array.from(new Set(initialTours.map((t) => t.destination)));
     return ["all", ...names.sort()];
   }, [initialTours]);
 
   const filteredTours = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const normalizedQuery = normalizeSearchText(search);
+    const tokens = tokenizeQuery(search);
     const list = initialTours.filter((t) => {
       if (category !== "all" && t.category !== category) return false;
       if (destination !== "all" && t.destination !== destination) return false;
@@ -71,9 +85,8 @@ export function TourListingClient({
       if (priceRange === "15to30" && (t.price < 15000 || t.price > 30000)) return false;
       if (priceRange === "over30" && t.price <= 30000) return false;
 
-      if (q) {
-        const hay = `${t.title} ${t.destination} ${t.departure} ${t.categoryLabel} ${t.summary}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+      if (normalizedQuery && scoreTourMatch(t, normalizedQuery, tokens) === 0) {
+        return false;
       }
 
       return true;
@@ -83,6 +96,12 @@ export function TourListingClient({
       if (sortBy === "price-asc") return a.price - b.price;
       if (sortBy === "price-desc") return b.price - a.price;
       if (sortBy === "duration") return a.days - b.days;
+      if (normalizedQuery) {
+        return (
+          scoreTourMatch(b, normalizedQuery, tokens) -
+          scoreTourMatch(a, normalizedQuery, tokens)
+        );
+      }
       return b.popularScore - a.popularScore;
     });
   }, [initialTours, search, category, destination, duration, priceRange, sortBy]);

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Search, User, Compass, ArrowUpRight } from "lucide-react";
+import { Menu, X, Search, Compass, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { SearchModal } from "@/components/layout/SearchModal";
 import { cn } from "@/lib/utils";
@@ -253,17 +253,6 @@ export function Header() {
                     ))}
                   </div>
                 </div>
-              </div>
-
-              <div className="border-t border-border-warm p-6">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-ivory transition hover:bg-forest-light"
-                >
-                  <User className="h-4 w-4" />
-                  <span>Sign In / My Account</span>
-                </Link>
               </div>
             </motion.aside>
           </motion.div>
