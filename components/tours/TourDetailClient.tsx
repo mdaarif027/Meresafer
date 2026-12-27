@@ -104,7 +104,10 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
             <span className="inline-flex items-center rounded-full border border-gold/40 bg-white px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
               {tour.categoryLabel}
             </span>
-            <h1 className="mt-3 font-serif text-3xl font-medium leading-[1.12] text-forest sm:text-4xl lg:text-5xl">
+            <h1
+              style={{ fontFamily: "var(--font-primary)" }}
+              className="mt-3 font-sans text-2xl font-bold leading-[1.18] tracking-tight text-forest sm:text-3xl lg:text-[2.65rem]"
+            >
               {tour.title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">

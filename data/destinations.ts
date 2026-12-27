@@ -81,10 +81,10 @@ export const destinations: Destination[] = [
       "Cross dramatic passes where prayer flags snap in thin air, wake beside iridescent Pangong Tso, and share butter tea with monks overlooking Indus valleys.",
     editorialIntro:
       "Ladakh strips travel down to wind, stone, and extraordinary stillness. It is a landscape shaped by altitude and devotion — whitewashed monasteries clinging to desert cliffs, silver sand dunes beneath glacier peaks in Nubra, and highways that climb past 17,000 feet. Whether on a Royal Enfield expedition or a slow-paced luxury SUV circuit, our acclimatisation-first itineraries keep every day exhilarating and safe.",
-    image: "/images/ladakh-pangong.jpg",
-    heroImage: "/images/editorial-ladakh.jpg",
+    image: "/images/ladakh-thiksey-front.jpg",
+    heroImage: "/images/ladakh-thiksey-front.jpg",
     gallery: [
-      "/images/editorial-ladakh.jpg",
+      "/images/ladakh-thiksey-front.jpg",
       "/images/ladakh-pangong.jpg",
       "/images/ladakh-monastery.jpg",
       "/images/ladakh-nubra.jpg",
@@ -390,12 +390,12 @@ export const destinations: Destination[] = [
       "Escape the obvious and discover South Goa’s serene palm-fringed coves, pastel heritage lanes in Fontainhas, and candlelit seafood dinners by the tide.",
     editorialIntro:
       "Beyond the party reputation lies an extraordinarily graceful Goa — one of century-old laterite mansions shaded by bougainvillea, sunrise dolphin glides off Palolem’s quiet crescent beach, feni craft tastings in sleepy orchards, and unhurried coastal sundowners. Our curated Goa escapes celebrate the sunlit soul, heritage architecture, and culinary depth of India’s favourite coast.",
-    image: "/images/goa-palolem.jpg",
-    heroImage: "/images/goa-palolem.jpg",
+    image: "/images/goa-sunset-beach.jpg",
+    heroImage: "/images/goa-palolem-aerial.jpg",
     gallery: [
-      "/images/goa-palolem.jpg",
-      "/images/goa-church-real.jpg",
-      "/images/goa-coast-real.jpg",
+      "/images/goa-sunset-beach.jpg",
+      "/images/goa-palolem-aerial.jpg",
+      "/images/goa-bom-jesus.jpg",
     ],
     bestTimeToVisit: "November to March (Golden beach weather); July–Sept for lush monsoon retreats",
     idealDuration: "4 – 5 Days",
@@ -429,7 +429,7 @@ export const destinations: Destination[] = [
       "Carry reef-safe sunscreen and a light linen cover-up for breezy coastal evenings.",
     ],
     featured: true,
-    tripCount: 2,
+    tripCount: 1,
   },
   {
     slug: "meghalaya",
