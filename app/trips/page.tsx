@@ -28,8 +28,8 @@ export default async function AllTripsPage({
         eyebrow="Complete Collection"
         title="All Curated Journeys"
         description="Handcrafted itineraries balancing iconic horizons with intimate boutique stays, vetted captains, and transparent pricing."
-        image="/images/hero-upcoming.jpg"
-        imagePosition="object-[center_68%]"
+        image="/images/hero-upcoming-wide.jpg"
+        imagePosition="object-[center_64%]"
         breadcrumbs={[{ label: "All Trips" }]}
       />
       <TourListingClient
