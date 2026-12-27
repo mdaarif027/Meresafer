@@ -133,12 +133,12 @@ export const destinations: Destination[] = [
       "Wake to emerald rivers rushing past orchard cottages in Old Manali, chase crisp snowfields in Solang Valley, and venture beyond Atal Tunnel into Lahaul.",
     editorialIntro:
       "Tucked at the northern lip of the Kullu Valley, Manali blends effortless mountain comfort with raw alpine adventure. Beyond its iconic pine-lined boulevards lie quieter villages like Sethan, Naggar, and Jibhi — places where woodsmoke curls against glowing peaks and mornings begin with freshly brewed Himachali chai on timber balconies.",
-    image: "/images/manali-valley.jpg",
-    heroImage: "/images/manali-valley.jpg",
+    image: "/images/manali-mountain-road.jpg",
+    heroImage: "/images/manali-mountain-road.jpg",
     gallery: [
-      "/images/manali-valley.jpg",
-      "/images/manali-solang.jpg",
-      "/images/story-camp.jpg",
+      "/images/manali-mountain-road.jpg",
+      "/images/manali-snow-ridge.jpg",
+      "/images/manali-snow-peaks.jpg",
       "/images/trek-roopkund.jpg",
     ],
     bestTimeToVisit: "March to June (Pleasant valleys); October to February (Autumn & snow)",

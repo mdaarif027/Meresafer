@@ -318,12 +318,11 @@ export const tours: Tour[] = [
     difficulty: "Moderate",
     featured: true,
     popularScore: 95,
-    image: "/images/himachal-spiti.jpg",
+    image: "/images/spiti-kaza-valley.jpg",
     gallery: [
-      "/images/himachal-spiti.jpg",
-      "/images/himachal-chandratal.jpg",
-      "/images/story-camp.jpg",
-      "/images/manali-solang.jpg",
+      "/images/spiti-kaza-valley.jpg",
+      "/images/spiti-kunzum-pass.jpg",
+      "/images/spiti-highway-river.jpg",
     ],
     departureDates: [
       "15 May 2027",
@@ -437,11 +436,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: true,
     popularScore: 96,
-    image: "/images/manali-valley.jpg",
+    image: "/images/manali-mountain-road.jpg",
     gallery: [
-      "/images/manali-valley.jpg",
-      "/images/manali-solang.jpg",
-      "/images/story-camp.jpg",
+      "/images/manali-mountain-road.jpg",
+      "/images/manali-snow-ridge.jpg",
+      "/images/manali-snow-peaks.jpg",
     ],
     departureDates: [
       "Every Friday (Jan – Jun 2027)",
@@ -1226,11 +1225,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 97,
-    image: "/images/manali-solang.jpg",
+    image: "/images/manali-snow-ridge.jpg",
     gallery: [
-      "/images/manali-solang.jpg",
-      "/images/manali-valley.jpg",
-      "/images/story-camp.jpg",
+      "/images/manali-snow-ridge.jpg",
+      "/images/manali-mountain-road.jpg",
+      "/images/manali-snow-peaks.jpg",
     ],
     departureDates: [
       "Every Friday (Jan – Jun 2027)",
