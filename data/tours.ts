@@ -732,11 +732,12 @@ export const tours: Tour[] = [
     difficulty: "Easy – Moderate",
     featured: false,
     popularScore: 97,
-    image: "/images/trek-kedarkantha.jpg",
+    image: "/images/kedarkantha-base-camp.jpg",
     gallery: [
-      "/images/trek-kedarkantha.jpg",
-      "/images/story-camp.jpg",
-      "/images/trek-roopkund.jpg",
+      "/images/kedarkantha-base-camp.jpg",
+      "/images/kedarkantha-juda-ka-talab.jpg",
+      "/images/kedarkantha-summit-sunrise.jpg",
+      "/images/kedarkantha-snow-trail.jpg",
     ],
     departureDates: [
       "10 Jan 2027",
@@ -794,11 +795,11 @@ export const tours: Tour[] = [
     difficulty: "Moderate",
     featured: false,
     popularScore: 91,
-    image: "/images/trek-roopkund.jpg",
+    image: "/images/hampta-meadow-camp.jpg",
     gallery: [
-      "/images/trek-roopkund.jpg",
-      "/images/himachal-chandratal.jpg",
-      "/images/manali-solang.jpg",
+      "/images/hampta-meadow-camp.jpg",
+      "/images/hampta-snow-crossing.jpg",
+      "/images/hampta-chandratal-lake.jpg",
     ],
     departureDates: ["15 Jun 2027", "05 Jul 2027", "25 Jul 2027", "15 Aug 2027"],
     summary:
