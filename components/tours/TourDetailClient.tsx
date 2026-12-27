@@ -160,7 +160,12 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
               priority
               quality={95}
               sizes="(max-width: 1024px) 100vw, 75vw"
-              className="object-cover object-center"
+              className={`object-cover ${
+                (tour.gallery[activeImage] || tour.image) ===
+                "/images/khatu-shyam-dome-2.jpg"
+                  ? "object-[center_30%]"
+                  : "object-center"
+              }`}
             />
             <button
               onClick={() => setLightboxOpen(true)}
@@ -189,7 +194,11 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
                   fill
                   quality={90}
                   sizes="25vw"
-                  className="object-cover object-center"
+                  className={`object-cover ${
+                    img === "/images/khatu-shyam-dome-2.jpg"
+                      ? "object-[center_30%]"
+                      : "object-center"
+                  }`}
                 />
               </button>
             ))}

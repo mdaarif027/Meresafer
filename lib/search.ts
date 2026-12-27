@@ -115,9 +115,7 @@ export function scoreTourMatch(
         ? "weekend tour getaway"
         : tour.category === "bike"
           ? "bike ride expedition motorcycle"
-          : tour.category === "trek"
-            ? "trek hike trail summit"
-            : "international abroad";
+          : "trek hike trail summit";
 
   const metaNorm = normalizeSearchText(
     `${tour.category} ${tour.categoryLabel} ${categoryAliases} ${tour.departure} ${tour.duration}`

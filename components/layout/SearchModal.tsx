@@ -27,7 +27,7 @@ const POPULAR_CHIPS = [
   "Ladakh",
   "Manali",
   "Kerala",
-  "Bali",
+  "Goa",
   "Trek",
 ] as const;
 
@@ -347,7 +347,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       No journeys matched &ldquo;{trimmedQuery}&rdquo;
                     </p>
                     <p className="mt-2 font-sans text-sm text-[#66635B]">
-                      Try searching for Kashmir, Ladakh, Manali, Kerala, Bali,
+                      Try searching for Kashmir, Ladakh, Manali, Kerala, Goa,
                       or Trek.
                     </p>
                     <button

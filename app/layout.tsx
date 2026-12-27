@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | MereSafar",
   },
   description:
-    "Curated luxury travel across India and beyond. Explore handcrafted itineraries to Kashmir, Ladakh, Manali, Himachal, Rajasthan, Kerala, Goa, Meghalaya, and international escapes.",
+    "Curated luxury travel across India. Explore handcrafted itineraries to Kashmir, Ladakh, Manali, Himachal, Rajasthan, Kerala, Goa, and Meghalaya.",
   keywords: [
     "MereSafar",
     "luxury travel India",

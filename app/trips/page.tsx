@@ -16,10 +16,10 @@ export default async function AllTripsPage({
 }) {
   const params = await searchParams;
   const initialSearch = params.q ?? "";
-  const validCategories = ["weekend", "trek", "adventure", "bike", "international"];
+  const validCategories = ["weekend", "trek", "adventure", "bike"];
   const initialCat =
     params.category && validCategories.includes(params.category)
-      ? (params.category as "weekend" | "trek" | "adventure" | "bike" | "international")
+      ? (params.category as "weekend" | "trek" | "adventure" | "bike")
       : "all";
 
   return (

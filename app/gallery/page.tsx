@@ -10,7 +10,7 @@ interface GalleryItem {
   src: string;
   title: string;
   location: string;
-  category: "Mountains" | "Coast & Water" | "Heritage" | "International";
+  category: "Mountains" | "Coast & Water" | "Heritage";
 }
 
 const galleryItems: GalleryItem[] = [
@@ -31,13 +31,9 @@ const galleryItems: GalleryItem[] = [
   { src: "/images/meghalaya-emerald.jpg", title: "Cloud Forest Plunge", location: "Cherrapunji, Meghalaya", category: "Coast & Water" },
   { src: "/images/trek-kedarkantha.jpg", title: "Winter Summit Ridge", location: "Kedarkantha, Uttarakhand", category: "Mountains" },
   { src: "/images/adventure-rafting.jpg", title: "Ganges Rapids", location: "Rishikesh", category: "Coast & Water" },
-  { src: "/images/intl-bali.jpg", title: "Ubud Rice Terraces", location: "Bali, Indonesia", category: "International" },
-  { src: "/images/intl-vietnam.jpg", title: "Ha Long Horizons", location: "Vietnam", category: "International" },
-  { src: "/images/intl-thailand.jpg", title: "Maya Bay Lagoons", location: "Krabi, Thailand", category: "International" },
-  { src: "/images/intl-dubai.jpg", title: "Marina Twilight", location: "Dubai, UAE", category: "International" },
 ];
 
-const categories = ["All", "Mountains", "Coast & Water", "Heritage", "International"] as const;
+const categories = ["All", "Mountains", "Coast & Water", "Heritage"] as const;
 
 export default function GalleryPage() {
   const [filter, setFilter] = useState<(typeof categories)[number]>("All");

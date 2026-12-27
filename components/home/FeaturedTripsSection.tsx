@@ -1,12 +1,28 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Clock } from "lucide-react";
+import { MapPin, Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { tours, type Tour } from "@/data/tours";
 import { formatPrice } from "@/lib/utils";
+
+const CARD_SLIDES: Record<
+  string,
+  { src: string; label?: string; position?: string; fit?: "cover" | "contain" }[]
+> = {
+  "royal-rajasthan-heritage-sojourn": [
+    { src: "/images/rajasthan-amber-courtyard.jpg", label: "Rajasthan", position: "object-[center_56%]" },
+    { src: "/images/udaipur-city-palace.jpg", label: "Udaipur" },
+    { src: "/images/jaisalmer-fort-real.jpg", label: "Jaisalmer" },
+  ],
+  "khatu-shyam-weekend-tours": [
+    { src: "/images/khatu-shyam-front.jpg" },
+    { src: "/images/khatu-shyam-dome-2.jpg", position: "object-[center_30%]" },
+    { src: "/images/khatu-shyam-courtyard-3.jpg" },
+  ],
+};
 
 const MONTH_FILTERS = [
   { id: "all", label: "All Months" },
@@ -63,6 +79,23 @@ function getRouteChain(tour: Tour): string {
 
 function FeaturedBatchCard({ tour, isTopPick }: { tour: Tour; isTopPick: boolean }) {
   const routeChain = getRouteChain(tour);
+  const slides = CARD_SLIDES[tour.slug];
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    if (!slides || slides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [slides]);
+
+  const handleSlideChange = (e: React.MouseEvent, delta: number) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!slides) return;
+    setSlideIdx((prev) => (prev + delta + slides.length) % slides.length);
+  };
 
   return (
     <motion.article
@@ -75,14 +108,56 @@ function FeaturedBatchCard({ tour, isTopPick }: { tour: Tour; isTopPick: boolean
         href={`/trips/${tour.slug}`}
         className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-dark"
       >
-        <Image
-          src={tour.image}
-          alt={tour.title}
-          fill
-          quality={90}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
-        />
+        {slides ? (
+          slides.map((slide, idx) =>
+            slide.fit === "contain" ? (
+              <div
+                key={slide.src}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  idx === slideIdx ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <Image
+                  src={slide.src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="scale-110 object-cover object-center blur-xl brightness-[0.8]"
+                />
+                <Image
+                  src={slide.src}
+                  alt={slide.label ? `${tour.title} — ${slide.label}` : tour.title}
+                  fill
+                  quality={90}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-104"
+                />
+              </div>
+            ) : (
+              <Image
+                key={slide.src}
+                src={slide.src}
+                alt={`${tour.title} — ${slide.label}`}
+                fill
+                quality={90}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className={`object-cover ${slide.position || "object-center"} transition-opacity duration-700 ease-in-out group-hover:scale-106 ${
+                  idx === slideIdx ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            )
+          )
+        ) : (
+          <Image
+            src={tour.image}
+            alt={tour.title}
+            fill
+            quality={90}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+          />
+        )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
         {/* Top-left pills */}
@@ -102,6 +177,36 @@ function FeaturedBatchCard({ tour, isTopPick }: { tour: Tour; isTopPick: boolean
           <Clock className="h-3.5 w-3.5 text-gold-light" />
           <span>{getShortDuration(tour.days)}</span>
         </div>
+
+        {/* Bottom-right slide counter pill for multi-image cards */}
+        {slides && slides.length > 1 && (
+          <div className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-black/65 px-1.5 py-1 font-sans text-[11px] font-semibold text-white backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={(e) => handleSlideChange(e, -1)}
+              aria-label="Previous image"
+              className="flex h-4 w-4 items-center justify-center rounded transition hover:bg-white/20"
+            >
+              <ChevronLeft className="h-3 w-3" />
+            </button>
+            <span className="min-w-[2.1rem] text-center tabular-nums">
+              {slideIdx + 1}/{slides.length}
+            </span>
+            {slides[slideIdx].label && (
+              <span className="pr-0.5 text-[10px] font-medium text-gold-light">
+                {slides[slideIdx].label}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={(e) => handleSlideChange(e, 1)}
+              aria-label="Next image"
+              className="flex h-4 w-4 items-center justify-center rounded transition hover:bg-white/20"
+            >
+              <ChevronRight className="h-3 w-3" />
+            </button>
+          </div>
+        )}
       </Link>
 
       {/* Body */}
@@ -197,10 +302,15 @@ export function FeaturedTripsSection() {
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
 
   const filteredTours = useMemo(() => {
+    const baseTours = tours.filter(
+      (t) =>
+        t.slug !== "udaipur-weekend-tour" &&
+        t.slug !== "jaisalmer-backpacking-trip"
+    );
     const byMonth =
       selectedMonth === "all"
-        ? tours
-        : tours.filter((t) =>
+        ? baseTours
+        : baseTours.filter((t) =>
             t.departureDates.some(
               (d) =>
                 d.toLowerCase().includes(selectedMonth.toLowerCase()) ||

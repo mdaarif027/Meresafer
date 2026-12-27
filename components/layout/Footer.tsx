@@ -18,7 +18,6 @@ const quickLinks = [
   { label: "Mountain Treks", href: "/treks" },
   { label: "Adventure Trips", href: "/adventure-trips" },
   { label: "Bike Expeditions", href: "/bike-trips" },
-  { label: "International Holidays", href: "/international-trips" },
 ];
 
 const companyLinks = [

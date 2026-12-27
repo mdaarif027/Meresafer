@@ -42,11 +42,11 @@ const faqGroups = [
     items: [
       {
         q: "Do you design private honeymoons or family itineraries?",
-        a: "Absolutely. Our private travel studio tailors bespoke Kashmir houseboat escapes, Rajasthan palace circuits, Kerala retreats, and international holidays around your preferred dates and rhythm.",
+        a: "Absolutely. Our private travel studio tailors bespoke Kashmir houseboat escapes, Rajasthan palace circuits, and Kerala retreats around your preferred dates and rhythm.",
       },
       {
-        q: "Do you assist with flights and international visas?",
-        a: "Yes — our concierge provides flight recommendations and end-to-end documentation assistance for Bali, Vietnam, Thailand, and Dubai visas.",
+        q: "Do you assist with flights and travel planning?",
+        a: "Yes — our concierge provides flight recommendations, transfer coordination, and end-to-end itinerary planning across India.",
       },
     ],
   },

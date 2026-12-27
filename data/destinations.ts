@@ -30,13 +30,12 @@ export const destinations: Destination[] = [
       "Drift past floating gardens on Dal Lake at dawn, ride above timberline in Gulmarg, and unwind inside cedar-lined river lodges in Pahalgam.",
     editorialIntro:
       "Known for centuries as paradise on earth, Kashmir rewards travellers who move slowly. From the soft splash of a shikara oar against morning mist in Srinagar to the pine-scented pastures of Betaab Valley, every hour reveals a quieter shade of light. MereSafar curates boutique heritage houseboats, private orchard walks, and seasoned local hosts so you experience the valley with warmth and authenticity.",
-    image: "/images/kashmir-dal.jpg",
-    heroImage: "/images/hero-banner.jpg",
+    image: "/images/kashmir-dal-real.jpg",
+    heroImage: "/images/kashmir-sonamarg-lake.jpg",
     gallery: [
-      "/images/kashmir-dal.jpg",
-      "/images/hero-banner.jpg",
-      "/images/kashmir-pahalgam.jpg",
-      "/images/story-camp.jpg",
+      "/images/kashmir-dal-real.jpg",
+      "/images/kashmir-sonamarg-lake.jpg",
+      "/images/kashmir-sonamarg-meadow.jpg",
     ],
     bestTimeToVisit: "March to October (Spring blooms & autumn chinars); Dec–Feb for snow",
     idealDuration: "6 – 8 Days",
@@ -238,23 +237,18 @@ export const destinations: Destination[] = [
       "Walk sunlit ramparts of Amber Fort, watch Udaipur’s marble palaces glow across Lake Pichola, and dine under desert stars beyond Jaisalmer.",
     editorialIntro:
       "Rajasthan is theatre carved in sandstone and mirrored in water. Beyond the postcard facades lie intimate courtyards steeped in rosewater, master miniature painters, evening folk ragas echoing off desert dunes, and heritage havelis that still welcome guests with royal poise. Our Rajasthan journeys weave iconic monuments together with private culinary walks and tranquil boutique retreats.",
-    image: "/images/editorial-rajasthan.jpg",
-    heroImage: "/images/editorial-rajasthan.jpg",
+    image: "/images/rajasthan-jaipur.jpg",
+    heroImage: "/images/rajasthan-jaipur.jpg",
     gallery: [
-      "/images/editorial-rajasthan.jpg",
       "/images/rajasthan-jaipur.jpg",
       "/images/rajasthan-hawa.jpg",
+      "/images/jaisalmer-gadisar.jpg",
     ],
     bestTimeToVisit: "October to March",
     idealDuration: "5 – 8 Days",
     startingPrice: 17990,
     climate: "10°C – 29°C (Winter)",
     topAttractions: [
-      {
-        name: "Lake Pichola & City Palace, Udaipur",
-        description:
-          "Private sunset boat charters past marble island palaces glowing amber at twilight.",
-      },
       {
         name: "Amber Fort & Hawa Mahal, Jaipur",
         description:
@@ -270,14 +264,70 @@ export const destinations: Destination[] = [
         description:
           "Towering hilltop citadel overlooking indigo-painted lanes and vibrant spice bazaars.",
       },
+      {
+        name: "Heritage Havelis & Royal Markets",
+        description:
+          "Walk centuries-old sandstone courtyards, textile ateliers, and spice bazaars across Rajasthan.",
+      },
     ],
     travelTips: [
       "October to March brings crisp sunlit days and cool desert evenings ideal for sightseeing.",
       "Pack light breathable linen for afternoons and a warm shawl for winter desert nights.",
-      "Explore Old Jaipur and Udaipur bazaars at early morning hours for golden light and serene lanes.",
+      "Explore Old Jaipur and Jaisalmer bazaars at early morning hours for golden light and serene lanes.",
     ],
     featured: true,
     tripCount: 3,
+  },
+  {
+    slug: "udaipur",
+    name: "Udaipur",
+    region: "Mewar, Rajasthan",
+    country: "India",
+    tagline: "Mirror lakes, marble palaces & twilight ghats of Mewar",
+    description:
+      "Glide across Lake Pichola at golden hour, explore the towering City Palace courtyards, and watch the Aravalli hills fade into warm twilight from Sajjangarh.",
+    editorialIntro:
+      "Known as the City of Lakes, Udaipur blends tranquil water vistas with centuries of Mewar royal architecture. From morning boat rides past shimmering marble ghats to quiet old-city rooftop cafés and handcrafted miniature art studios, Udaipur invites travellers to experience Rajasthan at a softer, deeply romantic pace.",
+    image: "/images/udaipur-city-palace.jpg",
+    heroImage: "/images/udaipur-palace-boat.jpg",
+    gallery: [
+      "/images/udaipur-city-palace.jpg",
+      "/images/udaipur-palace-boat.jpg",
+      "/images/udaipur-lake-pichola.jpg",
+    ],
+    bestTimeToVisit: "September to March",
+    idealDuration: "3 – 4 Days",
+    startingPrice: 6999,
+    climate: "11°C – 28°C (Winter)",
+    topAttractions: [
+      {
+        name: "Lake Pichola & Jag Mandir",
+        description:
+          "Sunset boat rides framing City Palace, island pavilions, and golden Aravalli reflections.",
+      },
+      {
+        name: "City Palace Complex",
+        description:
+          "Walk through ornate Mewar balconies, mirrored halls, and museum galleries rising above the lake.",
+      },
+      {
+        name: "Fateh Sagar Lake & Gangaur Ghat",
+        description:
+          "Stroll tranquil lakeside promenades and historic marble ghats glowing softly after dusk.",
+      },
+      {
+        name: "Sajjangarh (Monsoon Palace)",
+        description:
+          "Hilltop royal lookout offering sweeping panoramic views over Udaipur’s interconnected lakes.",
+      },
+    ],
+    travelTips: [
+      "Morning and sunset boat slots on Lake Pichola offer the softest light and calmest water.",
+      "Wear comfortable walking shoes for City Palace’s stepped courtyards and old-city lanes.",
+      "Stay near Lal Ghat or Lake Pichola for walkable access to ghats, cafés, and evening views.",
+    ],
+    featured: true,
+    tripCount: 2,
   },
   {
     slug: "kerala",
@@ -289,10 +339,10 @@ export const destinations: Destination[] = [
       "Glide silently through Alleppey’s palm-fringed canals on a teakwood houseboat, wake above cloud-wrapped tea hills in Munnar, and savor coastal spice kitchens.",
     editorialIntro:
       "Slow, fragrant, and deeply restorative, Kerala invites travellers to exhale. Wake to the rhythmic call of kingfishers over mirrored backwaters, trace winding ridges of manicured tea gardens in the Western Ghats, and conclude your evening with Ayurvedic rituals and fresh cardamom-infused cuisine. Every MereSafar Kerala itinerary pairs heritage plantations with private ketuvallam cruises.",
-    image: "/images/editorial-kerala.jpg",
-    heroImage: "/images/editorial-kerala.jpg",
+    image: "/images/kerala-houseboat-real.jpg",
+    heroImage: "/images/kerala-houseboat-real.jpg",
     gallery: [
-      "/images/editorial-kerala.jpg",
+      "/images/kerala-houseboat-real.jpg",
       "/images/kerala-backwaters.jpg",
       "/images/kerala-munnar.jpg",
     ],
@@ -344,8 +394,8 @@ export const destinations: Destination[] = [
     heroImage: "/images/goa-palolem.jpg",
     gallery: [
       "/images/goa-palolem.jpg",
-      "/images/kerala-backwaters.jpg",
-      "/images/meghalaya-dawki.jpg",
+      "/images/goa-church-real.jpg",
+      "/images/goa-coast-real.jpg",
     ],
     bestTimeToVisit: "November to March (Golden beach weather); July–Sept for lush monsoon retreats",
     idealDuration: "4 – 5 Days",
@@ -391,12 +441,12 @@ export const destinations: Destination[] = [
       "Walk through emerald rainforest canyons in Cherrapunji, float across Dawki’s crystal-clear Umngot River, and marvel at centuries-old Khasi root bridges.",
     editorialIntro:
       "Meghalaya — literally the ‘abode of clouds’ — feels like stepping into another epoch. Towering limestone cliffs pour silver ribbons of waterfalls into jade pools, mist drifts across rolling Khasi hills, and indigenous communities nurture living root bridges that strengthen with every passing decade. Our small-group Northeast expeditions are crafted for curious travellers who prize nature untouched.",
-    image: "/images/meghalaya-emerald.jpg",
-    heroImage: "/images/meghalaya-emerald.jpg",
+    image: "/images/meghalaya-dawki-boat.jpg",
+    heroImage: "/images/meghalaya-root-bridge.jpg",
     gallery: [
-      "/images/meghalaya-emerald.jpg",
-      "/images/meghalaya-falls.jpg",
-      "/images/meghalaya-dawki.jpg",
+      "/images/meghalaya-dawki-boat.jpg",
+      "/images/meghalaya-waterfall-weir.jpg",
+      "/images/meghalaya-root-bridge.jpg",
     ],
     bestTimeToVisit: "October to April (Clear rivers & crisp skies); June–Sept for thunderous waterfalls",
     idealDuration: "6 – 7 Days",

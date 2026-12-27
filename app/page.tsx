@@ -12,7 +12,7 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 export const metadata: Metadata = {
   title: "MereSafar | Discover Places. Create Memories.",
   description:
-    "Handcrafted luxury travel experiences across Kashmir, Ladakh, Manali, Himachal Pradesh, Rajasthan, Kerala, Goa, Meghalaya, and international destinations.",
+    "Handcrafted luxury travel experiences across Kashmir, Ladakh, Manali, Himachal Pradesh, Rajasthan, Kerala, Goa, and Meghalaya.",
 };
 
 export default function HomePage() {

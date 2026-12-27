@@ -2,8 +2,7 @@ export type TripCategory =
   | "weekend"
   | "trek"
   | "adventure"
-  | "bike"
-  | "international";
+  | "bike";
 
 export interface ItineraryDay {
   day: number;
@@ -55,7 +54,7 @@ export const tours: Tour[] = [
     title: "Kashmir Grand Valley & Houseboat Escape",
     destination: "Kashmir",
     destinationSlug: "kashmir",
-    category: "international", // Note: Wait let's keep Kashmir accurate; let's categorize as adventure/weekend? Better: use 'adventure' for curated overland luxury or add proper category! Let's keep category accurately matching the 5 requested tabs.
+    category: "adventure",
     categoryLabel: "Signature Escape",
     duration: "6 Days / 5 Nights",
     days: 6,
@@ -68,12 +67,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: true,
     popularScore: 98,
-    image: "/images/kashmir-dal.jpg",
+    image: "/images/kashmir-dal-real.jpg",
     gallery: [
-      "/images/kashmir-dal.jpg",
-      "/images/hero-banner.jpg",
-      "/images/kashmir-pahalgam.jpg",
-      "/images/story-camp.jpg",
+      "/images/kashmir-dal-real.jpg",
+      "/images/kashmir-sonamarg-lake.jpg",
+      "/images/kashmir-sonamarg-meadow.jpg",
     ],
     departureDates: [
       "12 Jan 2027",
@@ -528,11 +526,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: true,
     popularScore: 93,
-    image: "/images/editorial-rajasthan.jpg",
+    image: "/images/rajasthan-amber-courtyard.jpg",
     gallery: [
-      "/images/editorial-rajasthan.jpg",
-      "/images/rajasthan-jaipur.jpg",
-      "/images/rajasthan-hawa.jpg",
+      "/images/rajasthan-amber-courtyard.jpg",
+      "/images/udaipur-city-palace.jpg",
+      "/images/jaisalmer-fort-real.jpg",
     ],
     departureDates: [
       "10 Jan 2027",
@@ -638,9 +636,9 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: true,
     popularScore: 94,
-    image: "/images/editorial-kerala.jpg",
+    image: "/images/kerala-houseboat-real.jpg",
     gallery: [
-      "/images/editorial-kerala.jpg",
+      "/images/kerala-houseboat-real.jpg",
       "/images/kerala-backwaters.jpg",
       "/images/kerala-munnar.jpg",
     ],
@@ -890,7 +888,7 @@ export const tours: Tour[] = [
     featured: false,
     popularScore: 89,
     image: "/images/adventure-rafting.jpg",
-    gallery: ["/images/adventure-rafting.jpg", "/images/story-camp.jpg", "/images/manali-valley.jpg"],
+    gallery: ["/images/adventure-rafting.jpg", "/images/story-camp.jpg"],
     departureDates: ["Every Friday (Feb – May & Sep – Nov 2027)"],
     summary:
       "Conquer thrilling Grade III–IV Ganges rapids, jump turquoise cliffs, stay in boutique river camps & attend sunset Ganga Aarti.",
@@ -930,8 +928,8 @@ export const tours: Tour[] = [
     difficulty: "Moderate",
     featured: false,
     popularScore: 92,
-    image: "/images/meghalaya-emerald.jpg",
-    gallery: ["/images/meghalaya-emerald.jpg", "/images/meghalaya-falls.jpg", "/images/meghalaya-dawki.jpg"],
+    image: "/images/meghalaya-dawki-boat.jpg",
+    gallery: ["/images/meghalaya-dawki-boat.jpg", "/images/meghalaya-waterfall-weir.jpg", "/images/meghalaya-root-bridge.jpg"],
     departureDates: ["16 Jan 2027", "13 Feb 2027", "20 Mar 2027", "15 Oct 2027", "12 Nov 2027"],
     summary:
       "Canoe across Dawki’s transparent river, descend into emerald canyons to the Double-Decker Root Bridge & chase Nohkalikai Falls.",
@@ -1022,7 +1020,7 @@ export const tours: Tour[] = [
     featured: false,
     popularScore: 88,
     image: "/images/goa-palolem.jpg",
-    gallery: ["/images/goa-palolem.jpg", "/images/kerala-backwaters.jpg"],
+    gallery: ["/images/goa-palolem.jpg", "/images/goa-church-real.jpg", "/images/goa-coast-real.jpg"],
     departureDates: ["Every Thursday (Nov – Mar 2027)"],
     summary:
       "Golden crescent beaches in Palolem, pastel Fontainhas walks, mangrove kayaking & twilight Arabian Sea sails.",
@@ -1046,182 +1044,10 @@ export const tours: Tour[] = [
     faqs: [{ question: "Which airport is closer?", answer: "Dabolim (GOI) is 60 minutes from South Goa; Mopa (GOX) pickups are also arranged seamlessly." }],
   },
   {
-    slug: "bali-ubud-nusa-penida-luxury",
-    title: "Bali: Ubud Terraces, Villas & Nusa Penida",
-    destination: "Bali, Indonesia",
-    destinationSlug: "kerala",
-    category: "international",
-    categoryLabel: "International",
-    duration: "6 Days / 5 Nights",
-    days: 6,
-    price: 49990,
-    originalPrice: 57990,
-    departure: "Denpasar (DPS)",
-    rating: 4.94,
-    reviewsCount: 304,
-    groupSize: "10 – 16 Travellers",
-    difficulty: "Easy",
-    featured: true,
-    popularScore: 96,
-    image: "/images/intl-bali.jpg",
-    gallery: ["/images/intl-bali.jpg", "/images/intl-thailand.jpg", "/images/kerala-munnar.jpg"],
-    departureDates: ["18 Feb 2027", "19 Mar 2027", "16 Apr 2027", "21 May 2027"],
-    summary:
-      "Private infinity pool villas overlooking Ubud’s emerald rice terraces, clifftop temples & sapphire coves of Nusa Penida.",
-    overview:
-      "Immerse yourself in the island’s serene spiritual rhythm and dramatic coastlines. Split five sun-soaked nights between jungle-wrapped Ubud pool villas and stylish Seminyak beaches, punctuated by sunrise rice-terrace walks, floating breakfasts, and a private yacht hop across Nusa Penida.",
-    highlights: [
-      "Private pool villa stays surrounded by Ubud rice paddies",
-      "Sunrise walk through Tegallalang terraces & water temple blessing",
-      "Full-day Nusa Penida island cruise (Kelingking & Crystal Bay)",
-      "Uluwatu clifftop temple sunset & Kecak fire dance",
-    ],
-    itinerary: [
-      { day: 1, title: "Arrive Bali & Ubud Jungle Villa", description: "Private VIP welcome and transfer to your lush Ubud sanctuary." },
-      { day: 2, title: "Tegallalang Sunrise & Water Temple", description: "Beat crowds at misty emerald rice terraces, savour Balinese coffee & visit Tirta Empul." },
-      { day: 3, title: "Nusa Penida Island Escape", description: "Fast boat across turquoise waters to Kelingking Cliff, Broken Beach & snorkel stops." },
-      { day: 4, title: "Transfer to Seminyak & Beach Club Sunset", description: "Trade jungle mist for ocean breeze, boutique shopping & twilight cocktails." },
-      { day: 5, title: "Uluwatu Cliffs & Kecak Dance", description: "Dramatic limestone headland sunset followed by traditional fire dance and beachfront seafood." },
-      { day: 6, title: "Leisure Morning & Depart Denpasar", description: "Floating breakfast and private airport transfer." },
-    ],
-    inclusions: ["5 nights luxury pool villas & beachfront boutique hotel", "Daily breakfast & 1 floating breakfast", "All private tours, Nusa Penida cruise & visa assistance"],
-    exclusions: ["International airfare, Indonesia VoA fee & travel insurance"],
-    importantInfo: ["Passport must hold 6+ months validity from date of return."],
-    faqs: [{ question: "Do Indian passport holders need a pre-approved visa?", answer: "No — Visa on Arrival is available directly at Denpasar Airport and we guide you through every step." }],
-  },
-  {
-    slug: "vietnam-halong-hanoi-hoi-an",
-    title: "Vietnam: Ha Long Bay, Hanoi & Hoi An",
-    destination: "Vietnam",
-    destinationSlug: "meghalaya",
-    category: "international",
-    categoryLabel: "International",
-    duration: "7 Days / 6 Nights",
-    days: 7,
-    price: 54990,
-    originalPrice: 62500,
-    departure: "Hanoi (HAN)",
-    rating: 4.92,
-    reviewsCount: 187,
-    groupSize: "10 – 14 Travellers",
-    difficulty: "Easy",
-    featured: false,
-    popularScore: 93,
-    image: "/images/intl-vietnam.jpg",
-    gallery: ["/images/intl-vietnam.jpg", "/images/intl-bali.jpg", "/images/intl-thailand.jpg"],
-    departureDates: ["04 Mar 2027", "08 Apr 2027", "14 Oct 2027", "11 Nov 2027"],
-    summary:
-      "Overnight luxury cruise through misty limestone karsts of Ha Long Bay, lantern-lit Hoi An lanes & Hanoi’s vibrant coffee culture.",
-    overview:
-      "From sizzling street-side pho in Hanoi’s Old Quarter to silent sunrise tai-chi on an emerald cruise ship in Ha Long Bay and silk lanterns glowing over Hoi An’s riverfront, Vietnam unfolds like cinema across seven effortless days.",
-    highlights: [
-      "Overnight 5-star wooden cruise deck inside Ha Long Bay",
-      "Evening street-food & egg-coffee walk in Hanoi’s Old Quarter",
-      "Golden Bridge at Ba Na Hills & lantern boat ride in Hoi An",
-    ],
-    itinerary: [
-      { day: 1, title: "Arrive Hanoi & Old Quarter Walk", description: "Stroll tree-lined Hoan Kiem Lake and taste legendary egg coffee." },
-      { day: 2, title: "Board Luxury Ha Long Bay Cruise", description: "Kayak limestone caves and dine beneath stars surrounded by floating karsts." },
-      { day: 3, title: "Sunrise Tai-Chi & Flight to Da Nang", description: "Morning deck meditation before flying south to lantern-lit Hoi An." },
-      { day: 4, title: "Hoi An Ancient Town & Basket Boats", description: "Glide through coconut palm canals and release floating lanterns at night." },
-      { day: 5, title: "Ba Na Hills & Golden Bridge", description: "Soar above cloud forests to the iconic sculpted Golden Bridge." },
-      { day: 6, title: "Marble Mountains & Coastal Leisure", description: "Explore sunlit limestone sanctuaries and relax on My Khe Beach." },
-      { day: 7, title: "Depart Da Nang", description: "Leisure morning and private airport transfer." },
-    ],
-    inclusions: ["6 nights boutique hotels + 1 night 5-star Ha Long cruise", "Daily breakfast & cruise full-board meals", "All private tours, kayak sessions & domestic flight guidance"],
-    exclusions: ["International flights, Vietnam e-visa & domestic airfare"],
-    importantInfo: ["We assist seamlessly with Vietnam e-visa processing 21 days prior."],
-    faqs: [{ question: "Are vegetarian options easy to find in Vietnam?", answer: "Very! Every restaurant and our Ha Long cruise chef provide delicious vegetarian and Indian-friendly options." }],
-  },
-  {
-    slug: "thailand-krabi-phi-phi-escape",
-    title: "Thailand: Krabi, Maya Bay & Island Hopping",
-    destination: "Thailand",
-    destinationSlug: "goa",
-    category: "international",
-    categoryLabel: "International",
-    duration: "5 Days / 4 Nights",
-    days: 5,
-    price: 38990,
-    originalPrice: 44990,
-    departure: "Phuket / Krabi",
-    rating: 4.87,
-    reviewsCount: 291,
-    groupSize: "10 – 18 Travellers",
-    difficulty: "Easy",
-    featured: false,
-    popularScore: 90,
-    image: "/images/intl-thailand.jpg",
-    gallery: ["/images/intl-thailand.jpg", "/images/intl-bali.jpg", "/images/goa-palolem.jpg"],
-    departureDates: ["15 Jan 2027", "12 Feb 2027", "19 Mar 2027", "15 Nov 2027"],
-    summary:
-      "Turquoise lagoons of Maya Bay, towering Railay limestone cliffs, sunset longtail cruises & night markets in Krabi.",
-    overview:
-      "Sun-drenched southern Thailand curated with an unhurried boutique touch. Leave hurried bus tours behind for early-morning speedboat hops to Koh Phi Phi, cliffside sunsets at Railay Beach, and spa-calibre seaside hospitality.",
-    highlights: [
-      "Early-access speedboat tour to Maya Bay & Pileh Lagoon",
-      "Sunset longtail cruise along Krabi’s dramatic Four Islands",
-      "Stylish coastal resort stay steps from Ao Nang sands",
-    ],
-    itinerary: [
-      { day: 1, title: "Arrive Krabi & Night Market", description: "Resort check-in followed by seaside twilight flavours in Ao Nang." },
-      { day: 2, title: "Phi Phi Islands & Maya Bay", description: "Snorkel coral reefs, swim inside emerald Pileh Lagoon & admire Maya Bay." },
-      { day: 3, title: "Railay Beach & Four Islands Cruise", description: "Kayak limestone coves and catch golden hour from Phra Nang Cave Beach." },
-      { day: 4, title: "Emerald Pool & Thai Spa Afternoon", description: "Relax in natural warm forest springs followed by evening leisure." },
-      { day: 5, title: "Depart Krabi / Phuket", description: "Morning breakfast and smooth airport transfer." },
-    ],
-    inclusions: ["4 nights boutique 4-star coastal resort", "Daily breakfast & island picnic lunches", "Speedboat transfers, snorkel gear & national park entries"],
-    exclusions: ["International flights, personal expenses & travel insurance"],
-    importantInfo: ["Indian passport holders enjoy streamlined visa-exempt tourist entry per current guidelines."],
-    faqs: [{ question: "Can I extend with 2 extra nights in Phuket?", answer: "Yes, our concierge seamlessly adds Phuket or Koh Lanta luxury extensions." }],
-  },
-  {
-    slug: "dubai-skyline-desert-signature",
-    title: "Dubai: Skyline Yachts & Golden Dunes",
-    destination: "Dubai, UAE",
-    destinationSlug: "rajasthan",
-    category: "international",
-    categoryLabel: "International",
-    duration: "5 Days / 4 Nights",
-    days: 5,
-    price: 58990,
-    originalPrice: 66000,
-    departure: "Dubai (DXB)",
-    rating: 4.88,
-    reviewsCount: 167,
-    groupSize: "8 – 14 Travellers",
-    difficulty: "Easy",
-    featured: false,
-    popularScore: 87,
-    image: "/images/intl-dubai.jpg",
-    gallery: ["/images/intl-dubai.jpg", "/images/editorial-rajasthan.jpg"],
-    departureDates: ["22 Jan 2027", "19 Feb 2027", "12 Mar 2027", "22 Oct 2027"],
-    summary:
-      "Marina twilight yacht cruises, Burj Khalifa observation views, Old Dubai souks & refined red-dune desert safaris.",
-    overview:
-      "Where futuristic skylines rise straight from ancient golden sands. Enjoy front-row fountain evenings, private yacht cruising through Dubai Marina, guided walks in Al Fahidi heritage lanes, and an elevated conservation desert safari.",
-    highlights: [
-      "Sunset yacht cruise around Dubai Marina & Palm Jumeirah",
-      "Burj Khalifa At The Top tickets & Dubai Fountain twilight dinner",
-      "Luxury desert safari with gourmet Bedouin courtyard dining",
-    ],
-    itinerary: [
-      { day: 1, title: "Arrive Dubai & Marina Yacht Dusk", description: "Check into your 4-star+ Marina hotel and sail past illuminated skyline towers." },
-      { day: 2, title: "Old Dubai Souks & Burj Khalifa", description: "Cross Dubai Creek by traditional abra before ascending Burj Khalifa at sunset." },
-      { day: 3, title: "Red Dunes Conservation Safari", description: "Afternoon dune drive, falcon show, and starlit gourmet Arabian dinner." },
-      { day: 4, title: "Museum of the Future & Leisure", description: "Explore architectural icons, boutiques, or optional Abu Dhabi Grand Mosque day trip." },
-      { day: 5, title: "Depart Dubai", description: "Morning breakfast and private airport drop." },
-    ],
-    inclusions: ["4 nights central 4-star+ luxury hotel", "Daily breakfast & desert dinner", "Marina yacht cruise, Burj Khalifa entry & airport transfers"],
-    exclusions: ["Flights, UAE tourist visa fee & Tourism Dirham"],
-    importantInfo: ["Cool, sunlit weather peaks from November through March."],
-    faqs: [{ question: "Is UAE tourist visa assistance included?", answer: "Yes, our concierge handles end-to-end documentation and fast-track e-visa submission." }],
-  },
-  {
     slug: "udaipur-weekend-tour",
     title: "Udaipur",
-    destination: "Rajasthan",
-    destinationSlug: "rajasthan",
+    destination: "Udaipur",
+    destinationSlug: "udaipur",
     category: "weekend",
     categoryLabel: "Weekend Tour",
     duration: "3 Days / 2 Nights",
@@ -1235,11 +1061,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 99,
-    image: "/images/editorial-rajasthan.jpg",
+    image: "/images/udaipur-city-palace.jpg",
     gallery: [
-      "/images/editorial-rajasthan.jpg",
-      "/images/rajasthan-jaipur.jpg",
-      "/images/rajasthan-hawa.jpg",
+      "/images/udaipur-city-palace.jpg",
+      "/images/udaipur-palace-boat.jpg",
+      "/images/udaipur-lake-pichola.jpg",
     ],
     departureDates: [
       "Every Friday (Jan – Mar 2027)",
@@ -1318,9 +1144,9 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 98,
-    image: "/images/jaisalmer-gadisar.jpg",
+    image: "/images/jaisalmer-fort-real.jpg",
     gallery: [
-      "/images/jaisalmer-gadisar.jpg",
+      "/images/jaisalmer-fort-real.jpg",
       "/images/editorial-rajasthan.jpg",
       "/images/rajasthan-jaipur.jpg",
     ],
@@ -1488,11 +1314,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 96,
-    image: "/images/varanasi-aarti.jpg",
+    image: "/images/mathura-varanasi-ghat.jpg",
     gallery: [
-      "/images/varanasi-aarti.jpg",
-      "/images/ayodhya-ram-mandir.jpg",
-      "/images/mathura-prem-mandir.jpg",
+      "/images/mathura-varanasi-ghat.jpg",
+      "/images/mathura-vishram-ghat.jpg",
+      "/images/mathura-water-temple.jpg",
     ],
     departureDates: [
       "Every Thursday (Jan – Dec 2027)",
@@ -1576,11 +1402,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 95,
-    image: "/images/khatu-shyam.jpg",
+    image: "/images/khatu-shyam-front.jpg",
     gallery: [
-      "/images/khatu-shyam.jpg",
-      "/images/rajasthan-jaipur.jpg",
-      "/images/rajasthan-hawa.jpg",
+      "/images/khatu-shyam-front.jpg",
+      "/images/khatu-shyam-dome-2.jpg",
+      "/images/khatu-shyam-courtyard-3.jpg",
     ],
     departureDates: [
       "Every Friday & Saturday (Jan – Dec 2027)",
@@ -1653,7 +1479,8 @@ export const tours: Tour[] = [
     image: "/images/goa-palolem.jpg",
     gallery: [
       "/images/goa-palolem.jpg",
-      "/images/kerala-backwaters.jpg",
+      "/images/goa-church-real.jpg",
+      "/images/goa-coast-real.jpg",
     ],
     departureDates: [
       "Every Friday (Oct – Mar 2027)",
@@ -1725,11 +1552,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 93,
-    image: "/images/kashmir-dal.jpg",
+    image: "/images/kashmir-dal-real.jpg",
     gallery: [
-      "/images/kashmir-dal.jpg",
-      "/images/kashmir-pahalgam.jpg",
-      "/images/hero-banner.jpg",
+      "/images/kashmir-dal-real.jpg",
+      "/images/kashmir-sonamarg-lake.jpg",
+      "/images/kashmir-sonamarg-meadow.jpg",
     ],
     departureDates: [
       "Every Friday (Mar – Oct 2027)",
@@ -1893,7 +1720,6 @@ export const tours: Tour[] = [
     gallery: [
       "/images/adventure-rafting.jpg",
       "/images/story-camp.jpg",
-      "/images/manali-valley.jpg",
     ],
     departureDates: [
       "Every Friday (Feb – May & Sep – Nov 2027)",
@@ -1961,11 +1787,11 @@ export const tours: Tour[] = [
     difficulty: "Easy – Moderate",
     featured: false,
     popularScore: 90,
-    image: "/images/meghalaya-emerald.jpg",
+    image: "/images/meghalaya-dawki-boat.jpg",
     gallery: [
-      "/images/meghalaya-emerald.jpg",
-      "/images/meghalaya-falls.jpg",
-      "/images/meghalaya-dawki.jpg",
+      "/images/meghalaya-dawki-boat.jpg",
+      "/images/meghalaya-waterfall-weir.jpg",
+      "/images/meghalaya-root-bridge.jpg",
     ],
     departureDates: [
       "Every Thursday (Oct – Apr 2027)",
@@ -2042,7 +1868,6 @@ export const tours: Tour[] = [
     image: "/images/kolkata-victoria.jpg",
     gallery: [
       "/images/kolkata-victoria.jpg",
-      "/images/varanasi-aarti.jpg",
     ],
     departureDates: [
       "Every Friday (Oct – Mar 2027)",
@@ -2099,8 +1924,6 @@ export const tours: Tour[] = [
   },
 ];
 
-// Correct Kashmir category cleanly (keep as "weekend" or "adventure"? Actually let's set Kashmir Grand Valley to "adventure" so domestic signature journeys show right alongside Spiti & Meghalaya!)
-tours[0].category = "adventure";
 
 export const travelCategories = [
   {
@@ -2138,15 +1961,6 @@ export const travelCategories = [
     description: "Supported Royal Enfield convoys across the world’s highest mountain passes.",
     image: "/images/editorial-ladakh.jpg",
     count: tours.filter((t) => t.category === "bike").length,
-  },
-  {
-    id: "international",
-    label: "International Holidays",
-    shortLabel: "International",
-    href: "/international-trips",
-    description: "Boutique island escapes, emerald bays & skyline retreats beyond borders.",
-    image: "/images/intl-bali.jpg",
-    count: tours.filter((t) => t.category === "international").length,
   },
 ] as const;
 

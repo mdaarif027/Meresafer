@@ -21,7 +21,6 @@ const primaryNav = [
 const mobileExtraNav = [
   { label: "Adventure Trips", href: "/adventure-trips" },
   { label: "Bike Expeditions", href: "/bike-trips" },
-  { label: "International Trips", href: "/international-trips" },
   { label: "Travel Gallery", href: "/gallery" },
   { label: "FAQs", href: "/faqs" },
   { label: "My Bookings", href: "/my-bookings" },

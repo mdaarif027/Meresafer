@@ -90,9 +90,9 @@ export function WhyChooseSection() {
 
           {/* Editorial quote card filling the 6th grid slot gracefully */}
           <div className="flex flex-col justify-between rounded-2xl border border-gold/40 bg-gradient-to-br from-gold/20 via-gold/10 to-transparent p-7">
-            <p className="font-serif text-2xl italic leading-snug text-ivory">
-              &ldquo;Travel is never just a list of pinned locations — it is the
-              quiet warmth of remembering how a place made you feel.&rdquo;
+            <p className="font-sans text-[19px] font-normal not-italic leading-relaxed text-ivory/95 sm:text-[20px]">
+              Travel is never just a list of pinned locations — it is the
+              quiet warmth of remembering how a place made you feel.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <span className="h-px w-8 bg-gold" />

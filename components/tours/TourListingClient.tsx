@@ -21,7 +21,6 @@ const categoryTabs: { id: TripCategory | "all"; label: string }[] = [
   { id: "trek", label: "Treks" },
   { id: "adventure", label: "Adventure" },
   { id: "bike", label: "Bike Trips" },
-  { id: "international", label: "International" },
 ];
 
 const durationOptions = [
