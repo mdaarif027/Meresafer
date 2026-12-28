@@ -121,6 +121,7 @@ export default function AboutPage() {
             eyebrow="What We Offer"
             title="Journeys Crafted for Every Kind of Traveller"
             description="Choose a ready-to-go weekend escape, join a vibrant group departure, or let us tailor a private itinerary around your schedule."
+            titleClassName="font-bold leading-[1.1]"
           />
           <AboutOfferGrid />
         </div>
@@ -132,6 +133,7 @@ export default function AboutPage() {
           eyebrow="Why Choose MereSafar"
           title="Built Around Comfort, Clarity & Care"
           description="Every trip is organized with attention to practical details so you can stay present for the scenery and the company."
+          titleClassName="font-bold leading-[1.1]"
         />
 
         <GsapReveal
@@ -148,7 +150,10 @@ export default function AboutPage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-forest text-gold-light transition-transform duration-300 group-hover:scale-105">
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-5 font-sans text-lg font-semibold text-forest">
+              <h3
+                className="mt-5 font-serif text-lg font-bold tracking-tight text-forest"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
                 {title}
               </h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
@@ -176,9 +181,9 @@ export default function AboutPage() {
             <span>Our Mission</span>
             <span className="h-px w-8 bg-gold" />
           </div>
-          <h2 className="font-serif text-3xl font-medium leading-[1.2] sm:text-4xl lg:text-5xl text-balance">
+          <h2 className="font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl text-balance">
             Making Meaningful Travel{" "}
-            <span className="italic text-gold-light">Accessible &amp; Effortless</span>
+            <span className="text-gold-light">Accessible &amp; Effortless</span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-ivory/85 sm:text-lg">
             Our mission is to connect travellers with the beauty, culture, and
@@ -206,7 +211,7 @@ export default function AboutPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-light">
                 Ready to Travel?
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
                 Your Next Adventure Starts Here
               </h2>
               <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-ivory/80 sm:text-base">

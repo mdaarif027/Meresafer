@@ -74,7 +74,10 @@ export function AboutOfferGrid() {
             </div>
 
             <div className="flex flex-1 flex-col p-6">
-              <h3 className="font-sans text-lg font-semibold text-forest">
+              <h3
+                className="font-serif text-lg font-bold tracking-tight text-forest"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
                 {item.title}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">

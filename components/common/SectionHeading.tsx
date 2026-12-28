@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   align?: "left" | "center";
   theme?: "light" | "dark";
   className?: string;
+  titleClassName?: string;
 }
 
 export function SectionHeading({
@@ -17,6 +18,7 @@ export function SectionHeading({
   align = "center",
   theme = "light",
   className,
+  titleClassName,
 }: SectionHeadingProps) {
   const isDark = theme === "dark";
 
@@ -43,7 +45,8 @@ export function SectionHeading({
       <h2
         className={cn(
           "font-serif text-3xl font-medium leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-balance",
-          isDark ? "text-ivory" : "text-forest"
+          isDark ? "text-ivory" : "text-forest",
+          titleClassName
         )}
       >
         {title}
