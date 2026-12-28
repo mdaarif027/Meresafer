@@ -77,17 +77,18 @@ export default function AboutPage() {
       {/* 2. Our Story (Two-Column Layout) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <ParallaxImage
-              src="/images/kashmir-pahalgam.jpg"
-              alt="Emerald glacial river flowing through pine-covered Betaab Valley in Pahalgam, Kashmir"
-              className="aspect-[4/3] w-full rounded-2xl shadow-card"
-              speed={10}
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              src="/images/about-story-heritage.jpg"
+              alt="Historic chateau towers rising above charming heritage architecture in autumn light"
+              className="mx-auto aspect-[3/4] w-full max-w-[440px] rounded-2xl shadow-card lg:max-w-none"
+              imageClassName="object-[center_26%]"
+              speed={6}
+              sizes="(max-width: 1024px) 92vw, 42vw"
             />
           </div>
 
-          <GsapReveal className="lg:col-span-6" y={28}>
+          <GsapReveal className="lg:col-span-7" y={28}>
             <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
               <span className="h-px w-8 bg-gold" />
               <span>Our Story</span>
