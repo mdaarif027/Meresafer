@@ -17,7 +17,7 @@ export default function AdventureTripsPage() {
         title="Adventure Trips"
         description="From churning turquoise rapids in Rishikesh to cloud-forest waterfalls of Meghalaya and high-altitude Spiti crossings."
         image="/images/hero-group-trip.jpg"
-        imagePosition="object-[center_58%]"
+        imagePosition="object-[center_92%]"
         breadcrumbs={[{ label: "Adventure Trips" }]}
       />
       <TourListingClient
