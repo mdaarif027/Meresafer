@@ -5,6 +5,7 @@ import { FeaturedTripsSection } from "@/components/home/FeaturedTripsSection";
 import { TravelCategoriesSection } from "@/components/home/TravelCategoriesSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { StorytellingSection } from "@/components/home/StorytellingSection";
+import { SunsetScrollSection } from "@/components/home/SunsetScrollSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { GalleryPreviewSection } from "@/components/home/GalleryPreviewSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
@@ -20,6 +21,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <PopularDestinationsSection />
+      <SunsetScrollSection />
       <FeaturedTripsSection />
       <TravelCategoriesSection />
       <StorytellingSection />

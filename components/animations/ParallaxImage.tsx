@@ -37,29 +37,30 @@ export function ParallaxImage({
     const inner = innerRef.current;
     if (!container || !inner) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || window.innerWidth < 768) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        inner,
-        { yPercent: -speed / 2 },
-        {
-          yPercent: speed / 2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: container,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    }, container);
+    mm.add(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.fromTo(
+          inner,
+          { yPercent: -speed / 2, force3D: true },
+          {
+            yPercent: speed / 2,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: container,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [speed]);
 
   return (

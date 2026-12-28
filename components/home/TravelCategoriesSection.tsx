@@ -22,29 +22,35 @@ export function TravelCategoriesSection() {
     const track = trackRef.current;
     if (!section || !track) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || window.innerWidth < 1024) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      const distance = track.scrollWidth - track.parentElement!.clientWidth;
-      if (distance <= 20) return;
+    mm.add(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const parent = track.parentElement;
+        if (!parent) return;
 
-      gsap.to(track, {
-        x: -distance,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    }, section);
+        const getDistance = () =>
+          Math.max(0, track.scrollWidth - parent.clientWidth);
 
-    return () => ctx.revert();
+        if (getDistance() <= 20) return;
+
+        gsap.to(track, {
+          x: () => -getDistance(),
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (
