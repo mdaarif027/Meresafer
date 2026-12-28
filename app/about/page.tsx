@@ -94,9 +94,8 @@ export default function AboutPage() {
               <span className="h-px w-8 bg-gold" />
               <span>Our Story</span>
             </div>
-            <h2 className="font-serif text-3xl font-medium leading-[1.15] text-forest sm:text-4xl lg:text-[2.75rem]">
-              Turning Travel Plans Into{" "}
-              <span className="italic">Lasting Memories</span>
+            <h2 className="font-serif text-3xl font-bold leading-[1.1] tracking-tight text-forest sm:text-4xl lg:text-[2.75rem]">
+              Turning Travel Plans Into Lasting Memories
             </h2>
             <p className="mt-5 font-sans text-base leading-relaxed text-muted">
               MereSafar was created for travellers who want more than rushed
