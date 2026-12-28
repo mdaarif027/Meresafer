@@ -14,7 +14,7 @@ export default function ContactPage() {
       <ShowcaseHero
         eyebrow="Get in Touch"
         title="Contact Us"
-        description="Whether you’re dreaming of a quiet Kashmir honeymoon or organizing a private Ladakh expedition for your friends, our travel curators are here."
+        description="Whether you’re dreaming of a quiet Kashmir honeymoon or organizing a private Ladakh expedition for your friends, our travel curators are here. Share your preferred dates, budget, and pace — we will respond promptly with clear options, customized routes, and dedicated guidance from enquiry to return."
         image="/images/editorial-kerala.jpg"
         imagePosition="object-[center_55%]"
         breadcrumbs={[{ label: "Contact Us" }]}

@@ -15,7 +15,7 @@ export default function WeekendTripsPage() {
       <ShowcaseHero
         eyebrow="Short Escapes"
         title="Weekend Getaways"
-        description="Trade routine for crisp mountain mornings, golden crescent beaches, and heritage courtyards — designed to fit seamlessly around your calendar."
+        description="Trade routine for crisp mountain mornings, golden crescent beaches, and heritage courtyards — designed to fit seamlessly around your calendar. Enjoy handpicked stays, comfortable transfers, and stress-free planning with warm local hosts who turn every short break into an unforgettable story."
         image="/images/hero-weekend.jpg"
         imagePosition="object-center"
         breadcrumbs={[{ label: "Weekend Trips" }]}

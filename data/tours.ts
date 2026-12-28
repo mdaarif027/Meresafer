@@ -1824,9 +1824,11 @@ export const tours: Tour[] = [
     difficulty: "Easy",
     featured: false,
     popularScore: 89,
-    image: "/images/kolkata-victoria.jpg",
+    image: "/images/kolkata-dakshineswar.jpg",
     gallery: [
-      "/images/kolkata-victoria.jpg",
+      "/images/kolkata-dakshineswar.jpg",
+      "/images/kolkata-victoria-sunset.jpg",
+      "/images/kolkata-howrah-twilight.jpg",
     ],
     departureDates: [
       "Every Friday (Oct – Mar 2027)",

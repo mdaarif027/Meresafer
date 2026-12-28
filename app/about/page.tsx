@@ -68,7 +68,7 @@ export default function AboutPage() {
       <ShowcaseHero
         eyebrow="About MereSafar"
         title="Every Journey Has a Story"
-        description="Thoughtfully curated travel across India — designed to help you slow down, explore deeply, and return home with lasting memories."
+        description="Thoughtfully curated travel across India — designed to help you slow down, explore deeply, and return home with lasting memories. Rooted in honest pricing, dependable logistics, and personal care, we partner with welcoming local stays and experienced leaders to make every journey feel effortless."
         image="/images/hero-banner.jpg"
         imageAlt="Golden sunrise over snow-capped Himalayan mountains and misty pine valley in Kashmir"
         imagePosition="object-[center_45%]"

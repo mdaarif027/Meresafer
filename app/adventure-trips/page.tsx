@@ -15,9 +15,10 @@ export default function AdventureTripsPage() {
       <ShowcaseHero
         eyebrow="Active Discovery"
         title="Adventure Trips"
-        description="From churning turquoise rapids in Rishikesh to cloud-forest waterfalls of Meghalaya and high-altitude Spiti crossings."
-        image="/images/hero-group-trip.jpg"
-        imagePosition="object-[center_92%]"
+        description="From churning turquoise rapids in Rishikesh to cloud-forest waterfalls of Meghalaya and high-altitude Spiti crossings. Led by seasoned trek captains with reliable backup support, small group ratios, and carefully planned routes that let you chase raw mountain thrills with complete confidence."
+        image="/images/hero-adventure-trek.jpg"
+        imageAlt="Har Ki Dun glacial river valley framed by jagged snow-capped Himalayan peaks and pine trees"
+        imagePosition="object-[center_48%]"
         breadcrumbs={[{ label: "Adventure Trips" }]}
       />
       <TourListingClient

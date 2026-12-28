@@ -43,7 +43,7 @@ export function ShowcaseHero({
 
       {/* Top Left Copy */}
       <div className="relative z-10 mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-xl pt-2 sm:pt-4">
+        <div className="max-w-3xl pt-2 sm:pt-4">
           <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
             {breadcrumbs && breadcrumbs.length > 0 && (
               <nav
@@ -78,11 +78,11 @@ export function ShowcaseHero({
             </span>
           </div>
 
-          <h1 className="font-sans text-3xl font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.48)] sm:text-4xl lg:text-[3.35rem]">
+          <h1 className="font-sans text-3xl font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.48)] sm:text-4xl md:whitespace-nowrap lg:text-[3.35rem]">
             {title}
           </h1>
 
-          <p className="mt-3 max-w-lg font-sans text-sm font-normal leading-relaxed text-white/92 [text-shadow:0_2px_14px_rgba(0,0,0,0.55)] sm:text-[15.5px]">
+          <p className="mt-3 max-w-2xl font-sans text-sm font-normal leading-relaxed text-white/92 [text-shadow:0_2px_14px_rgba(0,0,0,0.55)] sm:text-[15.5px]">
             {description}
           </p>
         </div>

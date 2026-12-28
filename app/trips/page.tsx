@@ -27,7 +27,7 @@ export default async function AllTripsPage({
       <ShowcaseHero
         eyebrow="Complete Collection"
         title="All Curated Journeys"
-        description="Handcrafted itineraries balancing iconic horizons with intimate boutique stays, vetted captains, and transparent pricing."
+        description="Handcrafted itineraries balancing iconic horizons with intimate boutique stays, vetted captains, and transparent pricing. From quiet Himalayan valleys and high-altitude lakes to sunlit southern backwaters, every seasonal batch is paced thoughtfully so you can travel deeply and worry less."
         image="/images/hero-upcoming-wide.jpg"
         imagePosition="object-[center_45%]"
         breadcrumbs={[{ label: "All Trips" }]}
