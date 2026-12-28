@@ -71,9 +71,6 @@ export function AboutOfferGrid() {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/45 via-transparent to-transparent" />
-              <span className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-ivory/35 bg-forest-dark/45 text-ivory backdrop-blur-sm transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-forest-dark">
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
             </div>
 
             <div className="flex flex-1 flex-col p-6">

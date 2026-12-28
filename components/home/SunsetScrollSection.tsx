@@ -108,8 +108,8 @@ export function SunsetScrollSection() {
     const mm = gsap.matchMedia();
 
     const buildTimeline = (isDesktop: boolean) => {
-      const sunDropY = isDesktop ? 360 : 250;
-      const sunDriftX = isDesktop ? 42 : 16;
+      const sunDropY = isDesktop ? 280 : 190;
+      const sunDriftX = isDesktop ? 28 : 12;
       const cloudShift = isDesktop ? 90 : 42;
       const farShift = isDesktop ? -28 : -16;
       const midShift = isDesktop ? -46 : -26;
@@ -541,10 +541,10 @@ export function SunsetScrollSection() {
           className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-[#F8F5EF] via-[#F8F5EF]/55 to-transparent will-change-[opacity]"
         />
 
-        {/* Sun Orb + Atmospheric Bloom */}
+        {/* Sun Orb + Atmospheric Bloom (positioned in open left sky) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[15%] left-1/2 z-[3] -translate-x-1/2 sm:top-[14%] lg:left-[56%]"
+          className="pointer-events-none absolute top-[8%] left-[18%] z-[3] -translate-x-1/2 sm:top-[9%] sm:left-[15%] lg:top-[9%] lg:left-[11%] xl:left-[13%]"
         >
           <div ref={sunGroupRef} className="will-change-transform">
             {/* Wide Atmospheric Halo */}
@@ -592,10 +592,10 @@ export function SunsetScrollSection() {
         <div
           ref={horizonGlowRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-[16%] z-[4] mx-auto h-48 w-full max-w-6xl opacity-15 will-change-transform sm:h-64"
+          className="pointer-events-none absolute inset-x-0 bottom-[16%] z-[4] mx-auto h-48 w-full max-w-6xl opacity-15 will-change-transform sm:h-64 lg:left-[-12%] lg:mx-0"
           style={{
             background:
-              "radial-gradient(ellipse 68% 52% at 50% 70%, rgba(255,182,92,0.75) 0%, rgba(232,102,62,0.32) 48%, transparent 80%)",
+              "radial-gradient(ellipse 68% 52% at 32% 70%, rgba(255,182,92,0.75) 0%, rgba(232,102,62,0.32) 48%, transparent 80%)",
           }}
         />
 

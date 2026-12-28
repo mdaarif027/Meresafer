@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import type { Destination } from "@/data/destinations";
 import { formatPrice, cn } from "@/lib/utils";
 
@@ -45,11 +44,8 @@ export function DestinationCard({
 
         {/* Top Row */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-          <span className="max-w-[calc(100%-2.75rem)] truncate rounded-full border border-white/25 bg-black/35 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
+          <span className="max-w-full truncate rounded-full border border-white/25 bg-black/35 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
             {destination.region}
-          </span>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-md transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-forest-dark">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
 

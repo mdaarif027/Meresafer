@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
 import { travelCategories } from "@/data/tours";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
@@ -88,9 +87,6 @@ export function TravelCategoriesSection() {
                   <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
                     <span className="font-serif text-lg italic text-gold-light">
                       0{idx + 1}
-                    </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/30 bg-white/10 text-ivory backdrop-blur-sm transition duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-forest-dark">
-                      <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
 
