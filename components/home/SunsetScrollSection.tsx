@@ -404,16 +404,18 @@ export function SunsetScrollSection() {
   // Accessible static fallback for prefers-reduced-motion
   if (reducedMotion) {
     return (
-      <>
-        <section
-          aria-label="Sunset horizon destinations"
-          className="relative overflow-hidden py-20 text-ivory lg:py-28"
+      <section
+        aria-label="Sunset horizon destinations"
+        className="w-full bg-ivory px-3 py-6 sm:px-5 sm:py-8 lg:px-7 xl:px-8"
+      >
+        <div
+          className="relative mx-auto max-w-[1720px] overflow-hidden rounded-3xl px-4 py-16 text-ivory shadow-elevated sm:px-8 lg:px-12 lg:py-24"
           style={{
             background:
               "linear-gradient(180deg, #355879 0%, #B46A4D 42%, #2B3B45 72%, #183C32 100%)",
           }}
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-2xl text-center">
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-light">
                 From Dawn to Dusk
@@ -454,36 +456,19 @@ export function SunsetScrollSection() {
               ))}
             </div>
           </div>
-        </section>
-        {/* Smooth curved horizon transition into Featured Journeys */}
-        <div
-          aria-hidden="true"
-          className="relative -mt-px w-full overflow-hidden bg-[#183C32] leading-none"
-        >
-          <svg
-            viewBox="0 0 1440 72"
-            preserveAspectRatio="none"
-            className="block h-10 w-full sm:h-14"
-          >
-            <path
-              fill="#F2EFE8"
-              d="M0,18 C360,72 1080,0 1440,46 L1440,72 L0,72 Z"
-            />
-          </svg>
         </div>
-      </>
+      </section>
     );
   }
 
   return (
-    <>
-      <section
-        ref={sectionRef}
-        aria-label="Cinematic sunset journey across India"
-        className="relative h-[235svh] w-full sm:h-[250svh] lg:h-[275svh]"
-      >
-      {/* Sticky full-viewport sunset stage (zero pin layout thrashing) */}
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#183C32]">
+    <section
+      ref={sectionRef}
+      aria-label="Cinematic sunset journey across India"
+      className="relative h-[235svh] w-full bg-ivory px-3 py-5 sm:h-[250svh] sm:px-5 sm:py-6 lg:h-[275svh] lg:px-7 xl:px-8"
+    >
+      {/* Sticky framed sunset stage with clean left/right gaps */}
+      <div className="sticky top-3 mx-auto h-[calc(100svh-1.5rem)] w-full max-w-[1720px] overflow-hidden rounded-3xl bg-[#183C32] shadow-elevated sm:top-4 sm:h-[calc(100svh-2rem)]">
         {/* Layer 1: Base Daylight Alpine Sky (blue → soft horizon) */}
         <div
           aria-hidden="true"
@@ -627,7 +612,7 @@ export function SunsetScrollSection() {
         <div
           ref={cloudRightRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-[44%] left-[22%] z-[5] hidden h-16 w-[360px] opacity-45 will-change-transform sm:block lg:w-[480px]"
+          className="pointer-events-none absolute top-[14%] left-[32%] z-[5] hidden h-16 w-[360px] opacity-45 will-change-transform sm:block lg:w-[480px]"
         >
           <div className="sunset-cloud absolute inset-0" />
           <div
@@ -831,23 +816,6 @@ export function SunsetScrollSection() {
           </div>
         </div>
       </div>
-      </section>
-      {/* Smooth curved horizon transition into Featured Journeys */}
-      <div
-        aria-hidden="true"
-        className="relative -mt-px w-full overflow-hidden bg-[#183C32] leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 72"
-          preserveAspectRatio="none"
-          className="block h-10 w-full sm:h-14"
-        >
-          <path
-            fill="#F2EFE8"
-            d="M0,18 C360,72 1080,0 1440,46 L1440,72 L0,72 Z"
-          />
-        </svg>
-      </div>
-    </>
+    </section>
   );
 }
