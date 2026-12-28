@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { TourListingClient } from "@/components/tours/TourListingClient";
 import { tours } from "@/data/tours";
 
@@ -24,12 +24,12 @@ export default async function AllTripsPage({
 
   return (
     <div className="bg-ivory">
-      <PageHero
+      <ShowcaseHero
         eyebrow="Complete Collection"
         title="All Curated Journeys"
         description="Handcrafted itineraries balancing iconic horizons with intimate boutique stays, vetted captains, and transparent pricing."
         image="/images/hero-upcoming-wide.jpg"
-        imagePosition="object-[center_64%]"
+        imagePosition="object-[center_45%]"
         breadcrumbs={[{ label: "All Trips" }]}
       />
       <TourListingClient

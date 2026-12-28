@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { TourListingClient } from "@/components/tours/TourListingClient";
 import { getToursByCategory } from "@/data/tours";
 
@@ -12,14 +12,12 @@ export const metadata: Metadata = {
 export default function AdventureTripsPage() {
   return (
     <div className="bg-ivory">
-      <PageHero
+      <ShowcaseHero
         eyebrow="Active Discovery"
         title="Adventure Trips"
         description="From churning turquoise rapids in Rishikesh to cloud-forest waterfalls of Meghalaya and high-altitude Spiti crossings."
         image="/images/hero-group-trip.jpg"
         imagePosition="object-[center_58%]"
-        originalImage
-        contentContainerClassName="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
         breadcrumbs={[{ label: "Adventure Trips" }]}
       />
       <TourListingClient

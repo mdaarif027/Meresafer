@@ -10,7 +10,7 @@ import {
   HeartHandshake,
   ArrowRight,
 } from "lucide-react";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { GsapReveal } from "@/components/animations/GsapReveal";
 import { ParallaxImage } from "@/components/animations/ParallaxImage";
@@ -65,12 +65,13 @@ export default function AboutPage() {
   return (
     <div className="bg-ivory">
       {/* 1. Full-width Travel Hero */}
-      <PageHero
+      <ShowcaseHero
         eyebrow="About MereSafar"
         title="Every Journey Has a Story"
         description="Thoughtfully curated travel across India — designed to help you slow down, explore deeply, and return home with lasting memories."
         image="/images/hero-banner.jpg"
         imageAlt="Golden sunrise over snow-capped Himalayan mountains and misty pine valley in Kashmir"
+        imagePosition="object-[center_45%]"
         breadcrumbs={[{ label: "About Us" }]}
       />
 

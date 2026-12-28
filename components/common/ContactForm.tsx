@@ -132,7 +132,7 @@ export function ContactForm() {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98297 88451"
+                placeholder="+91 63673 01944"
                 className="w-full rounded-xl border border-border-warm bg-ivory/60 px-4 py-3 text-sm text-forest focus:border-forest focus:bg-white focus:outline-none"
               />
             </div>

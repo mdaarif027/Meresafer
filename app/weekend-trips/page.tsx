@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { TourListingClient } from "@/components/tours/TourListingClient";
 import { getToursByCategory } from "@/data/tours";
 
@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 export default function WeekendTripsPage() {
   return (
     <div className="bg-ivory">
-      <PageHero
+      <ShowcaseHero
         eyebrow="Short Escapes"
         title="Weekend Getaways"
         description="Trade routine for crisp mountain mornings, golden crescent beaches, and heritage courtyards — designed to fit seamlessly around your calendar."
         image="/images/hero-weekend.jpg"
-        originalImage
+        imagePosition="object-center"
         breadcrumbs={[{ label: "Weekend Trips" }]}
       />
       <TourListingClient

@@ -152,11 +152,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+919820145678"
+                  href="tel:+916367301944"
                   className="flex items-center gap-2.5 transition hover:text-gold-light"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-gold" />
-                  <span>+91 98201 45678</span>
+                  <span>+91 63673 01944</span>
                 </a>
               </li>
               <li>

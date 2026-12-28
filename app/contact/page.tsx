@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { ContactForm } from "@/components/common/ContactForm";
 
 export const metadata: Metadata = {
@@ -11,11 +11,12 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-ivory">
-      <PageHero
+      <ShowcaseHero
         eyebrow="Get in Touch"
         title="Contact Us"
         description="Whether you’re dreaming of a quiet Kashmir honeymoon or organizing a private Ladakh expedition for your friends, our travel curators are here."
         image="/images/editorial-kerala.jpg"
+        imagePosition="object-[center_55%]"
         breadcrumbs={[{ label: "Contact Us" }]}
       />
 
