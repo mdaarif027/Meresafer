@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +13,8 @@ import {
   Check,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   PhoneCall,
   Sparkles,
@@ -33,6 +35,7 @@ interface TourDetailClientProps {
 export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) {
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [galleryPaused, setGalleryPaused] = useState(false);
   const [openDay, setOpenDay] = useState<number>(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedDate, setSelectedDate] = useState(tour.departureDates[0] || "");
@@ -43,6 +46,43 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
   const [guestEmail, setGuestEmail] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [notes, setNotes] = useState("");
+
+  const galleryCount = tour.gallery.length;
+  const activeSrc = tour.gallery[activeImage] || tour.image;
+
+  const getObjectPosition = (src: string) =>
+    src === "/images/khatu-shyam-dome-2.jpg"
+      ? "object-[center_30%]"
+      : src === "/images/ladakh-camp-tent.jpg"
+        ? "object-[center_78%]"
+        : "object-center";
+
+  // Auto-advance gallery every 2.6s when multiple images exist
+  useEffect(() => {
+    if (galleryCount <= 1 || (galleryPaused && !lightboxOpen)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveImage((prev) => (prev + 1) % galleryCount);
+    }, 2600);
+
+    return () => window.clearInterval(timer);
+  }, [galleryCount, galleryPaused, lightboxOpen, activeImage]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+      if (galleryCount > 1 && e.key === "ArrowRight") {
+        setActiveImage((prev) => (prev + 1) % galleryCount);
+      }
+      if (galleryCount > 1 && e.key === "ArrowLeft") {
+        setActiveImage((prev) => (prev - 1 + galleryCount) % galleryCount);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxOpen, galleryCount]);
 
   const totalEstimate = tour.price * travellers;
 
@@ -154,32 +194,46 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
         </div>
 
         {/* Image Gallery */}
-        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div
+          className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12"
+          onMouseEnter={() => setGalleryPaused(true)}
+          onMouseLeave={() => setGalleryPaused(false)}
+        >
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ivory-dark shadow-card lg:col-span-9">
-            <Image
-              src={tour.gallery[activeImage] || tour.image}
-              alt={tour.title}
-              fill
-              priority
-              quality={95}
-              sizes="(max-width: 1024px) 100vw, 75vw"
-              className={`object-cover ${
-                (tour.gallery[activeImage] || tour.image) ===
-                "/images/khatu-shyam-dome-2.jpg"
-                  ? "object-[center_30%]"
-                  : (tour.gallery[activeImage] || tour.image) ===
-                      "/images/ladakh-camp-tent.jpg"
-                    ? "object-[center_78%]"
-                    : "object-center"
-              }`}
-            />
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.div
+                key={activeSrc}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={activeSrc}
+                  alt={tour.title}
+                  fill
+                  priority={activeImage === 0}
+                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className={`object-cover ${getObjectPosition(activeSrc)}`}
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {galleryCount > 1 && (
+              <span className="absolute top-4 left-4 z-10 rounded-full bg-forest-dark/70 px-3 py-1 font-sans text-xs font-medium text-ivory backdrop-blur-sm">
+                {activeImage + 1} / {galleryCount}
+              </span>
+            )}
+
             <button
               onClick={() => setLightboxOpen(true)}
               aria-label="Expand image gallery"
-              className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-forest-dark/75 px-4 py-2 text-xs font-medium text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-forest-dark"
+              className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-2 rounded-full bg-forest-dark/75 px-4 py-2 text-xs font-medium text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-forest-dark"
             >
               <Maximize2 className="h-3.5 w-3.5" />
-              <span>View Gallery ({tour.gallery.length})</span>
+              <span>View Gallery ({galleryCount})</span>
             </button>
           </div>
 
@@ -200,13 +254,7 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
                   fill
                   quality={90}
                   sizes="25vw"
-                  className={`object-cover ${
-                    img === "/images/khatu-shyam-dome-2.jpg"
-                      ? "object-[center_30%]"
-                      : img === "/images/ladakh-camp-tent.jpg"
-                        ? "object-[center_78%]"
-                        : "object-center"
-                  }`}
+                  className={`object-cover ${getObjectPosition(img)}`}
                 />
               </button>
             ))}
@@ -545,7 +593,7 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
         </section>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (auto-slides every 2.6s when multiple images exist) */}
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
@@ -558,21 +606,67 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
             <button
               onClick={() => setLightboxOpen(false)}
               aria-label="Close gallery"
-              className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 text-ivory hover:bg-gold hover:text-forest-dark"
+              className="absolute top-6 right-6 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 text-ivory transition hover:bg-gold hover:text-forest-dark"
             >
               <X className="h-5 w-5" />
             </button>
+
+            {galleryCount > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImage((prev) => (prev - 1 + galleryCount) % galleryCount);
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 bg-forest-dark/60 text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-forest-dark sm:left-6"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImage((prev) => (prev + 1) % galleryCount);
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 bg-forest-dark/60 text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-forest-dark sm:right-6"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative aspect-[16/10] w-full max-w-5xl overflow-hidden rounded-2xl"
+              className="relative h-[74vh] w-full max-w-5xl overflow-hidden rounded-2xl"
             >
-              <Image
-                src={tour.gallery[activeImage] || tour.image}
-                alt={tour.title}
-                fill
-                sizes="90vw"
-                className="object-cover"
-              />
+              <AnimatePresence mode="sync" initial={false}>
+                <motion.div
+                  key={activeSrc}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: "easeInOut" }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={activeSrc}
+                    alt={`${tour.title} photo ${activeImage + 1}`}
+                    fill
+                    quality={95}
+                    sizes="92vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {galleryCount > 1 && (
+                <span className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/55 px-4 py-1 font-sans text-xs font-medium text-ivory backdrop-blur-sm">
+                  {activeImage + 1} / {galleryCount}
+                </span>
+              )}
             </div>
           </motion.div>
         )}
