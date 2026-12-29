@@ -31,7 +31,7 @@ export const destinations: Destination[] = [
     editorialIntro:
       "Known for centuries as paradise on earth, Kashmir rewards travellers who move slowly. From the soft splash of a shikara oar against morning mist in Srinagar to the pine-scented pastures of Betaab Valley, every hour reveals a quieter shade of light. MereSafar curates boutique heritage houseboats, private orchard walks, and seasoned local hosts so you experience the valley with warmth and authenticity.",
     image: "/images/kashmir-dal-real.jpg",
-    heroImage: "/images/kashmir-sonamarg-lake.jpg",
+    heroImage: "/images/kashmir-dal-real.jpg",
     gallery: [
       "/images/kashmir-dal-real.jpg",
       "/images/kashmir-sonamarg-lake.jpg",
@@ -185,7 +185,7 @@ export const destinations: Destination[] = [
       "Journey from Spiti’s cliffside Key Monastery and crescent Chandratal Lake to the pine-shaded sanctuaries of Parvati Valley and Bir Billing.",
     editorialIntro:
       "Himachal Pradesh is a tapestry of distinct mountain worlds. Follow the winding Spiti River through fossil-rich cold deserts where thousand-year-old monasteries watch over barley fields, or drift slower through cedar-clad valleys famous for paragliding, hot springs, and warm village hospitality. Every circuit we design balances scenic pacing with boutique homestays and mountain-tested leaders.",
-    image: "/images/himachal-spiti.jpg",
+    image: "/images/spiti-kaza-valley.jpg",
     heroImage: "/images/spiti-kaza-valley.jpg",
     gallery: [
       "/images/himachal-spiti.jpg",
@@ -289,7 +289,7 @@ export const destinations: Destination[] = [
     editorialIntro:
       "Known as the City of Lakes, Udaipur blends tranquil water vistas with centuries of Mewar royal architecture. From morning boat rides past shimmering marble ghats to quiet old-city rooftop cafés and handcrafted miniature art studios, Udaipur invites travellers to experience Rajasthan at a softer, deeply romantic pace.",
     image: "/images/udaipur-city-palace.jpg",
-    heroImage: "/images/udaipur-palace-boat.jpg",
+    heroImage: "/images/udaipur-city-palace.jpg",
     gallery: [
       "/images/udaipur-city-palace.jpg",
       "/images/udaipur-palace-boat.jpg",
@@ -390,7 +390,7 @@ export const destinations: Destination[] = [
       "Escape the obvious and discover South Goa’s serene palm-fringed coves, pastel heritage lanes in Fontainhas, and candlelit seafood dinners by the tide.",
     editorialIntro:
       "Beyond the party reputation lies an extraordinarily graceful Goa — one of century-old laterite mansions shaded by bougainvillea, sunrise dolphin glides off Palolem’s quiet crescent beach, feni craft tastings in sleepy orchards, and unhurried coastal sundowners. Our curated Goa escapes celebrate the sunlit soul, heritage architecture, and culinary depth of India’s favourite coast.",
-    image: "/images/goa-sunset-beach.jpg",
+    image: "/images/goa-palolem-aerial.jpg",
     heroImage: "/images/goa-palolem-aerial.jpg",
     gallery: [
       "/images/goa-sunset-beach.jpg",
@@ -441,7 +441,7 @@ export const destinations: Destination[] = [
       "Walk through emerald rainforest canyons in Cherrapunji, float across Dawki’s crystal-clear Umngot River, and marvel at centuries-old Khasi root bridges.",
     editorialIntro:
       "Meghalaya — literally the ‘abode of clouds’ — feels like stepping into another epoch. Towering limestone cliffs pour silver ribbons of waterfalls into jade pools, mist drifts across rolling Khasi hills, and indigenous communities nurture living root bridges that strengthen with every passing decade. Our small-group Northeast expeditions are crafted for curious travellers who prize nature untouched.",
-    image: "/images/meghalaya-dawki-boat.jpg",
+    image: "/images/meghalaya-root-bridge.jpg",
     heroImage: "/images/meghalaya-root-bridge.jpg",
     gallery: [
       "/images/meghalaya-dawki-boat.jpg",
