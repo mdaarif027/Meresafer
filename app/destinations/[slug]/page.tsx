@@ -34,14 +34,14 @@ export async function generateMetadata({
 }
 
 const HERO_IMAGE_POSITIONS: Record<string, string> = {
-  kashmir: "object-[center_66%]",
+  kashmir: "object-[center_64%]",
   ladakh: "object-[center_48%]",
-  manali: "object-[center_42%]",
-  "himachal-pradesh": "object-[center_45%]",
-  rajasthan: "object-[center_34%]",
-  udaipur: "object-[center_36%]",
-  kerala: "object-[center_52%]",
-  goa: "object-[center_55%]",
+  manali: "object-[center_46%]",
+  "himachal-pradesh": "object-[center_40%]",
+  rajasthan: "object-[center_18%]",
+  udaipur: "object-[center_18%]",
+  kerala: "object-top",
+  goa: "object-[center_54%]",
   meghalaya: "object-[center_52%]",
 };
 
@@ -64,15 +64,13 @@ export default async function DestinationDetailPage({
       <ShowcaseHero
         eyebrow={`${destination.region} • ${destination.country}`}
         title={destination.name}
-        description={destination.tagline}
+        description={destination.description}
         image={destination.heroImage}
         imageAlt={`${destination.name} — ${destination.tagline}`}
         imagePosition={HERO_IMAGE_POSITIONS[slug] || "object-center"}
-        heightClassName={
-          slug === "rajasthan" || slug === "udaipur" || slug === "kerala"
-            ? "min-h-[460px] sm:min-h-[540px] lg:min-h-[680px] xl:min-h-[720px]"
-            : undefined
-        }
+        imageClassName={slug === "manali" ? "scale-[1.12]" : ""}
+        belowHeader
+        heightClassName="h-[340px] sm:h-[480px] lg:h-[620px] xl:h-[680px] 2xl:h-[740px]"
         breadcrumbs={[
           { label: "Destinations", href: "/destinations" },
           { label: destination.name },
