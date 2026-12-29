@@ -9,7 +9,7 @@ import {
   getRelatedDestinations,
 } from "@/data/destinations";
 import { getToursByDestination, tours } from "@/data/tours";
-import { PageHero } from "@/components/common/PageHero";
+import { ShowcaseHero } from "@/components/common/ShowcaseHero";
 import { TourCard } from "@/components/tours/TourCard";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -33,6 +33,18 @@ export async function generateMetadata({
   };
 }
 
+const HERO_IMAGE_POSITIONS: Record<string, string> = {
+  kashmir: "object-[center_52%]",
+  ladakh: "object-[center_45%]",
+  manali: "object-[center_48%]",
+  "himachal-pradesh": "object-[center_45%]",
+  rajasthan: "object-[center_46%]",
+  udaipur: "object-[center_48%]",
+  kerala: "object-[center_58%]",
+  goa: "object-[center_55%]",
+  meghalaya: "object-[center_52%]",
+};
+
 export default async function DestinationDetailPage({
   params,
 }: {
@@ -49,11 +61,13 @@ export default async function DestinationDetailPage({
 
   return (
     <div className="bg-ivory">
-      <PageHero
+      <ShowcaseHero
         eyebrow={`${destination.region} • ${destination.country}`}
         title={destination.name}
         description={destination.tagline}
         image={destination.heroImage}
+        imageAlt={`${destination.name} — ${destination.tagline}`}
+        imagePosition={HERO_IMAGE_POSITIONS[slug] || "object-center"}
         breadcrumbs={[
           { label: "Destinations", href: "/destinations" },
           { label: destination.name },
@@ -221,8 +235,9 @@ export default async function DestinationDetailPage({
                   src={img}
                   alt={`${destination.name} travel view ${i + 1}`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-108"
+                  quality={92}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-108"
                 />
               </div>
             ))}

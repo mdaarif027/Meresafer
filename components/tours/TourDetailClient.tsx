@@ -167,7 +167,10 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
                 (tour.gallery[activeImage] || tour.image) ===
                 "/images/khatu-shyam-dome-2.jpg"
                   ? "object-[center_30%]"
-                  : "object-center"
+                  : (tour.gallery[activeImage] || tour.image) ===
+                      "/images/ladakh-camp-tent.jpg"
+                    ? "object-[center_78%]"
+                    : "object-center"
               }`}
             />
             <button
@@ -200,7 +203,9 @@ export function TourDetailClient({ tour, relatedTours }: TourDetailClientProps) 
                   className={`object-cover ${
                     img === "/images/khatu-shyam-dome-2.jpg"
                       ? "object-[center_30%]"
-                      : "object-center"
+                      : img === "/images/ladakh-camp-tent.jpg"
+                        ? "object-[center_78%]"
+                        : "object-center"
                   }`}
                 />
               </button>

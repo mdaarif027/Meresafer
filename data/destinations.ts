@@ -186,7 +186,7 @@ export const destinations: Destination[] = [
     editorialIntro:
       "Himachal Pradesh is a tapestry of distinct mountain worlds. Follow the winding Spiti River through fossil-rich cold deserts where thousand-year-old monasteries watch over barley fields, or drift slower through cedar-clad valleys famous for paragliding, hot springs, and warm village hospitality. Every circuit we design balances scenic pacing with boutique homestays and mountain-tested leaders.",
     image: "/images/himachal-spiti.jpg",
-    heroImage: "/images/himachal-spiti.jpg",
+    heroImage: "/images/spiti-kaza-valley.jpg",
     gallery: [
       "/images/himachal-spiti.jpg",
       "/images/himachal-chandratal.jpg",

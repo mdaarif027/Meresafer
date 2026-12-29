@@ -187,7 +187,7 @@ export const tours: Tour[] = [
     gallery: [
       "/images/ladakh-thiksey-front.jpg",
       "/images/ladakh-pangong.jpg",
-      "/images/ladakh-monastery.jpg",
+      "/images/ladakh-camp-tent.jpg",
       "/images/ladakh-nubra.jpg",
     ],
     departureDates: [
