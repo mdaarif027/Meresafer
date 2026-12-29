@@ -36,7 +36,7 @@ export async function generateMetadata({
 const HERO_IMAGE_POSITIONS: Record<string, string> = {
   kashmir: "object-[center_66%]",
   ladakh: "object-[center_48%]",
-  manali: "object-[center_48%]",
+  manali: "object-[center_42%]",
   "himachal-pradesh": "object-[center_45%]",
   rajasthan: "object-[center_46%]",
   udaipur: "object-[center_45%]",

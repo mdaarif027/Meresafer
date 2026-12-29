@@ -133,8 +133,8 @@ export const destinations: Destination[] = [
       "Wake to emerald rivers rushing past orchard cottages in Old Manali, chase crisp snowfields in Solang Valley, and venture beyond Atal Tunnel into Lahaul.",
     editorialIntro:
       "Tucked at the northern lip of the Kullu Valley, Manali blends effortless mountain comfort with raw alpine adventure. Beyond its iconic pine-lined boulevards lie quieter villages like Sethan, Naggar, and Jibhi — places where woodsmoke curls against glowing peaks and mornings begin with freshly brewed Himachali chai on timber balconies.",
-    image: "/images/manali-mountain-road.jpg",
-    heroImage: "/images/manali-mountain-road.jpg",
+    image: "/images/manali-snow-ridge.jpg",
+    heroImage: "/images/manali-snow-ridge.jpg",
     gallery: [
       "/images/manali-mountain-road.jpg",
       "/images/manali-snow-ridge.jpg",
