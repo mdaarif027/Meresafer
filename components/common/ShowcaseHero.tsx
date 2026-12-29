@@ -12,6 +12,7 @@ interface ShowcaseHeroProps {
   image: string;
   imageAlt?: string;
   imagePosition?: string;
+  heightClassName?: string;
   breadcrumbs?: { label: string; href?: string }[];
 }
 
@@ -22,10 +23,13 @@ export function ShowcaseHero({
   image,
   imageAlt,
   imagePosition = "object-center",
+  heightClassName = "min-h-[420px] sm:min-h-[470px] lg:min-h-[540px]",
   breadcrumbs,
 }: ShowcaseHeroProps) {
   return (
-    <section className="relative flex min-h-[420px] flex-col justify-start overflow-hidden bg-forest-dark pt-24 pb-16 text-white sm:min-h-[470px] sm:pt-28 sm:pb-20 lg:min-h-[540px] lg:pt-28 lg:pb-24">
+    <section
+      className={`relative flex ${heightClassName} flex-col justify-start overflow-hidden bg-forest-dark pt-24 pb-16 text-white sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24`}
+    >
       {/* Full-bleed background photograph (original colors preserved) */}
       <Image
         src={image}

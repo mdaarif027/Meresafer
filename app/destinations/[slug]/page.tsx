@@ -35,7 +35,7 @@ export async function generateMetadata({
 
 const HERO_IMAGE_POSITIONS: Record<string, string> = {
   kashmir: "object-[center_52%]",
-  ladakh: "object-[center_45%]",
+  ladakh: "object-[center_56%]",
   manali: "object-[center_48%]",
   "himachal-pradesh": "object-[center_45%]",
   rajasthan: "object-[center_46%]",
@@ -68,6 +68,11 @@ export default async function DestinationDetailPage({
         image={destination.heroImage}
         imageAlt={`${destination.name} — ${destination.tagline}`}
         imagePosition={HERO_IMAGE_POSITIONS[slug] || "object-center"}
+        heightClassName={
+          slug === "ladakh"
+            ? "min-h-[460px] sm:min-h-[540px] lg:min-h-[660px]"
+            : undefined
+        }
         breadcrumbs={[
           { label: "Destinations", href: "/destinations" },
           { label: destination.name },
