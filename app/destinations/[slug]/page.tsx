@@ -38,9 +38,9 @@ const HERO_IMAGE_POSITIONS: Record<string, string> = {
   ladakh: "object-[center_48%]",
   manali: "object-[center_42%]",
   "himachal-pradesh": "object-[center_45%]",
-  rajasthan: "object-[center_46%]",
-  udaipur: "object-[center_45%]",
-  kerala: "object-[center_58%]",
+  rajasthan: "object-[center_34%]",
+  udaipur: "object-[center_36%]",
+  kerala: "object-[center_52%]",
   goa: "object-[center_55%]",
   meghalaya: "object-[center_52%]",
 };
@@ -68,6 +68,11 @@ export default async function DestinationDetailPage({
         image={destination.heroImage}
         imageAlt={`${destination.name} — ${destination.tagline}`}
         imagePosition={HERO_IMAGE_POSITIONS[slug] || "object-center"}
+        heightClassName={
+          slug === "rajasthan" || slug === "udaipur" || slug === "kerala"
+            ? "min-h-[460px] sm:min-h-[540px] lg:min-h-[680px] xl:min-h-[720px]"
+            : undefined
+        }
         breadcrumbs={[
           { label: "Destinations", href: "/destinations" },
           { label: destination.name },
