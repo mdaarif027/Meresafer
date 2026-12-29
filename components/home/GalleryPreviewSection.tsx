@@ -1,13 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, X } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { GsapReveal } from "@/components/animations/GsapReveal";
 
-const galleryShots = [
+interface GalleryShot {
+  src: string;
+  title: string;
+  location: string;
+  span: string;
+}
+
+const galleryShots: GalleryShot[] = [
   {
     src: "/images/kashmir-dal.jpg",
     title: "Dawn on Dal Lake",
@@ -41,6 +49,17 @@ const galleryShots = [
 ];
 
 export function GalleryPreviewSection() {
+  const [selected, setSelected] = useState<GalleryShot | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
+
   return (
     <section className="relative bg-ivory py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -66,10 +85,12 @@ export function GalleryPreviewSection() {
           className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4"
         >
           {galleryShots.map((shot) => (
-            <Link
+            <button
               key={shot.src}
-              href="/gallery"
-              className={`group relative overflow-hidden rounded-2xl bg-forest-dark ${shot.span}`}
+              type="button"
+              onClick={() => setSelected(shot)}
+              aria-label={`View ${shot.title} — ${shot.location}`}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-forest-dark text-left ${shot.span}`}
             >
               <Image
                 src={shot.src}
@@ -87,10 +108,55 @@ export function GalleryPreviewSection() {
                   {shot.title}
                 </p>
               </div>
-            </Link>
+            </button>
           ))}
         </GsapReveal>
       </div>
+
+      {/* Exact-image fullscreen lightbox */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-forest-dark/95 p-4 backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close photo"
+              className="absolute top-6 right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 text-ivory transition hover:bg-gold hover:text-forest-dark"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-5xl"
+            >
+              <div className="relative h-[72vh] w-full overflow-hidden rounded-2xl">
+                <Image
+                  src={selected.src}
+                  alt={`${selected.title} — ${selected.location}`}
+                  fill
+                  quality={95}
+                  sizes="92vw"
+                  className="object-contain"
+                />
+              </div>
+              <div className="mt-4 text-center text-ivory">
+                <p className="font-sans text-xl font-semibold">
+                  {selected.title}
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.24em] text-gold-light">
+                  {selected.location}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

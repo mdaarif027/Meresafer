@@ -81,8 +81,8 @@ export const destinations: Destination[] = [
       "Cross dramatic passes where prayer flags snap in thin air, wake beside iridescent Pangong Tso, and share butter tea with monks overlooking Indus valleys.",
     editorialIntro:
       "Ladakh strips travel down to wind, stone, and extraordinary stillness. It is a landscape shaped by altitude and devotion — whitewashed monasteries clinging to desert cliffs, silver sand dunes beneath glacier peaks in Nubra, and highways that climb past 17,000 feet. Whether on a Royal Enfield expedition or a slow-paced luxury SUV circuit, our acclimatisation-first itineraries keep every day exhilarating and safe.",
-    image: "/images/ladakh-thiksey-front.jpg",
-    heroImage: "/images/ladakh-thiksey-front.jpg",
+    image: "/images/ladakh-nubra.jpg",
+    heroImage: "/images/ladakh-nubra.jpg",
     gallery: [
       "/images/ladakh-thiksey-front.jpg",
       "/images/ladakh-pangong.jpg",
